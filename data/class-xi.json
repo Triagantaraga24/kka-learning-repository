@@ -1,0 +1,170 @@
+{
+  "classId": "xi",
+  "semesters": [
+    {
+      "id": "ganjil",
+      "name": "Semester Ganjil",
+      "chapters": [
+        {
+          "id": "xi-bab-01",
+          "number": 1,
+          "title": "Berpikir Komputasional Tingkat Lanjut",
+          "description": "Materi pembelajaran KKA sesuai program semester kelas XI.",
+          "totalJP": 12,
+          "learningObjectives": [
+            "Menganalisis konsep Berpikir Komputasional Tingkat Lanjut untuk pemecahan masalah kompleks",
+            "Melakukan visualisasi data dan analisis data menggunakan Microsoft Excel atau Google Colab",
+            "Menyusun solusi komputasional terstruktur untuk pemecahan masalah yang kompleks"
+          ],
+          "files": [
+            {
+              "id": "xi-bab-01-materi-berpikir-komputasional-python-colab-sma-kelas-xi-xii-pptx",
+              "name": "Materi Berpikir Komputasional & Python Colab SMA Kelas XI & XII.pptx",
+              "path": "materials/kelas-xi/semester-ganjil/bab-01-berpikir-komputasional-tingkat-lanjut/Materi Berpikir Komputasional & Python Colab SMA Kelas XI & XII.pptx",
+              "type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+              "extension": "pptx",
+              "category": "Materi",
+              "description": "Bahan pembelajaran untuk BAB 1: Berpikir Komputasional Tingkat Lanjut.",
+              "previewable": false
+            },
+            {
+              "id": "xi-bab-01-praktikum-berpikir-komputasional-google-colab-ipynb",
+              "name": "Praktikum_Berpikir_Komputasional_Google_Colab.ipynb",
+              "path": "materials/kelas-xi/semester-ganjil/bab-01-berpikir-komputasional-tingkat-lanjut/Praktikum_Berpikir_Komputasional_Google_Colab.ipynb",
+              "type": "application/x-ipynb+json",
+              "extension": "ipynb",
+              "category": "Praktikum",
+              "description": "Praktikum untuk BAB 1: Berpikir Komputasional Tingkat Lanjut.",
+              "previewable": true
+            }
+          ],
+          "references": []
+        },
+        {
+          "id": "xi-bab-02",
+          "number": 2,
+          "title": "Konten Digital Tingkat Lanjut",
+          "description": "Materi pembelajaran KKA sesuai program semester kelas XI.",
+          "totalJP": 10,
+          "learningObjectives": [
+            "Memahami konsep Konten Digital Tingkat Lanjut dan bentuk-bentuk kolaborasi digital",
+            "Merancang dan mempublikasikan konten digital interaktif secara kolaboratif"
+          ],
+          "files": [
+            {
+              "id": "xi-bab-02-mata-pelajaran-kka-kelas-xi-xii-konten-digital-tingkat-lanjut-pptx",
+              "name": "Mata Pelajaran KKA Kelas XI_XII - Konten Digital Tingkat Lanjut.pptx",
+              "path": "materials/kelas-xi/semester-ganjil/bab-02-konten-digital-tingkat-lanjut/Mata Pelajaran KKA Kelas XI_XII - Konten Digital Tingkat Lanjut.pptx",
+              "type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+              "extension": "pptx",
+              "category": "Materi",
+              "description": "Bahan pembelajaran untuk BAB 2: Konten Digital Tingkat Lanjut.",
+              "previewable": false
+            },
+            {
+              "id": "xi-bab-02-tugas-kelompok-kka-xi-xii-hook-problem-solution-cta-studi-kasus-docx",
+              "name": "Tugas_Kelompok_KKA_XI_XII_Hook_Problem_Solution_CTA_Studi_Kasus.docx",
+              "path": "materials/kelas-xi/semester-ganjil/bab-02-konten-digital-tingkat-lanjut/Tugas_Kelompok_KKA_XI_XII_Hook_Problem_Solution_CTA_Studi_Kasus.docx",
+              "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+              "extension": "docx",
+              "category": "Tugas",
+              "description": "Kegiatan dan latihan untuk BAB 2: Konten Digital Tingkat Lanjut.",
+              "previewable": false
+            }
+          ],
+          "references": []
+        },
+        {
+          "id": "xi-bab-03",
+          "number": 3,
+          "title": "Dampak Kecerdasan Artifisial",
+          "description": "Materi pembelajaran KKA sesuai program semester kelas XI.",
+          "totalJP": 10,
+          "learningObjectives": [
+            "Menganalisis dampak etis, sosial, dan ekonomi dari perkembangan Kecerdasan Artifisial",
+            "Evaluasi peluang dan tantangan penerapan AI dalam kehidupan bermasyarakat dan industri"
+          ],
+          "files": [
+            {
+              "id": "xi-bab-03-kka-kelas-xi-dampak-ai-pertemuan-1-5-gabungan-pptx",
+              "name": "KKA_Kelas_XI_Dampak_AI_Pertemuan_1-5_Gabungan.pptx",
+              "path": "materials/kelas-xi/semester-ganjil/bab-03-dampak-kecerdasan-artifisial/KKA_Kelas_XI_Dampak_AI_Pertemuan_1-5_Gabungan.pptx",
+              "type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+              "extension": "pptx",
+              "category": "Materi",
+              "description": "Bahan pembelajaran untuk BAB 3: Dampak Kecerdasan Artifisial.",
+              "previewable": false
+            },
+            {
+              "id": "xi-bab-03-sejarah-perkembangan-ai-pptx",
+              "name": "Sejarah_Perkembangan_AI.pptx",
+              "path": "materials/kelas-xi/semester-ganjil/bab-03-dampak-kecerdasan-artifisial/Sejarah_Perkembangan_AI.pptx",
+              "type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+              "extension": "pptx",
+              "category": "Materi",
+              "description": "Bahan pembelajaran untuk BAB 3: Dampak Kecerdasan Artifisial.",
+              "previewable": false
+            },
+            {
+              "id": "xi-bab-03-tugas-individu-dampak-ai-di-masyarakat-pdf",
+              "name": "Tugas Individu_Dampak AI di Masyarakat.pdf",
+              "path": "materials/kelas-xi/semester-ganjil/bab-03-dampak-kecerdasan-artifisial/Tugas Individu_Dampak AI di Masyarakat.pdf",
+              "type": "application/pdf",
+              "extension": "pdf",
+              "category": "Tugas",
+              "description": "Kegiatan dan latihan untuk BAB 3: Dampak Kecerdasan Artifisial.",
+              "previewable": true
+            }
+          ],
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "genap",
+      "name": "Semester Genap",
+      "chapters": [
+        {
+          "id": "xi-bab-04",
+          "number": 4,
+          "title": "Pemrograman Berbasis Objek",
+          "description": "Materi pembelajaran KKA sesuai program semester kelas XI.",
+          "totalJP": 12,
+          "learningObjectives": [
+            "Memahami konsep dasar Pemrograman Berbasis Objek (Object-Oriented Programming)",
+            "Menerapkan konsep Class, Object, Encapsulation, dan Inheritance dalam program",
+            "Mengembangkan aplikasi berorientasi objek untuk menyelesaikan masalah terstruktur"
+          ],
+          "files": [],
+          "references": []
+        },
+        {
+          "id": "xi-bab-05",
+          "number": 5,
+          "title": "Data Encoding",
+          "description": "Materi pembelajaran KKA sesuai program semester kelas XI.",
+          "totalJP": 8,
+          "learningObjectives": [
+            "Memahami konsep Data Encoding dan teknik integrasi basis data dalam aplikasi",
+            "Menerapkan Data Encoding untuk pertukaran data dan integrasi sistem / basis data"
+          ],
+          "files": [],
+          "references": []
+        },
+        {
+          "id": "xi-bab-06",
+          "number": 6,
+          "title": "Machine Learning Natural Language",
+          "description": "Materi pembelajaran KKA sesuai program semester kelas XI.",
+          "totalJP": 10,
+          "learningObjectives": [
+            "Memahami konsep dasar Machine Learning dan Natural Language Processing (NLP)",
+            "Mengembangkan model Machine Learning NLP sederhana untuk pengolahan teks dan bahasa alami"
+          ],
+          "files": [],
+          "references": []
+        }
+      ]
+    }
+  ]
+}

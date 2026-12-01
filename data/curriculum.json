@@ -1,0 +1,10 @@
+{
+  "academicYear": "2026/2027",
+  "subject": "Koding dan Kecerdasan Artifisial",
+  "school": "SMA Yadika 5 Jakarta",
+  "classes": [
+    { "id": "x", "name": "Kelas X", "dataFile": "data/class-x.json" },
+    { "id": "xi", "name": "Kelas XI", "dataFile": "data/class-xi.json" },
+    { "id": "xii", "name": "Kelas XII", "dataFile": "data/class-xii.json" }
+  ]
+}

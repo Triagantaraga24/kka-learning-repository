@@ -1,0 +1,1 @@
+@media(max-width:560px){.global-search.search-open{position:absolute;z-index:5;left:58px;right:56px;width:auto;height:40px;padding:0 10px;border:1px solid var(--border);background:var(--surface);box-shadow:0 4px 16px #10204020}.global-search.search-open input{position:static;width:auto;height:auto;opacity:1;pointer-events:auto}.sidebar-collapse{display:none}}

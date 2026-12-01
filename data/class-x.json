@@ -1,0 +1,394 @@
+{
+  "classId": "x",
+  "semesters": [
+    {
+      "id": "ganjil",
+      "name": "Semester Ganjil",
+      "chapters": [
+        {
+          "id": "x-bab-01",
+          "number": 1,
+          "title": "Berpikir Komputasional",
+          "description": "Materi pembelajaran KKA sesuai program semester kelas X.",
+          "totalJP": 10,
+          "learningObjectives": [
+            "Menjelaskan konsep Berpikir Komputasional (Struktur Data, Dekomposisi, Pengenalan Pola, dan Abstraksi)",
+            "Menerapkan algoritma berpikir komputasional dalam menyelesaikan masalah logis"
+          ],
+          "files": [
+            {
+              "id": "x-bab-01-berpikir-komputasional-kelas-x-pdf",
+              "name": "Berpikir Komputasional Kelas X.pdf",
+              "path": "materials/kelas-x/semester-ganjil/bab-01-berpikir-komputasional/Berpikir Komputasional Kelas X.pdf",
+              "type": "application/pdf",
+              "extension": "pdf",
+              "category": "Materi",
+              "description": "Bahan pembelajaran untuk BAB 1: Berpikir Komputasional.",
+              "previewable": true
+            },
+            {
+              "id": "x-bab-01-berpikir-komputasional-kelas-x-pptx",
+              "name": "Berpikir Komputasional Kelas X.pptx",
+              "path": "materials/kelas-x/semester-ganjil/bab-01-berpikir-komputasional/Berpikir Komputasional Kelas X.pptx",
+              "type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+              "extension": "pptx",
+              "category": "Materi",
+              "description": "Bahan pembelajaran untuk BAB 1: Berpikir Komputasional.",
+              "previewable": false
+            },
+            {
+              "id": "x-bab-01-materi-berpikir-komputasional-python-sma-kelas-x-pptx",
+              "name": "Materi Berpikir Komputasional & Python SMA Kelas X.pptx",
+              "path": "materials/kelas-x/semester-ganjil/bab-01-berpikir-komputasional/Materi Berpikir Komputasional & Python SMA Kelas X.pptx",
+              "type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+              "extension": "pptx",
+              "category": "Materi",
+              "description": "Bahan pembelajaran untuk BAB 1: Berpikir Komputasional.",
+              "previewable": false
+            },
+            {
+              "id": "x-bab-01-soal-tugas-bab-1-berpikir-komputasional-struktur-data-docx",
+              "name": "Soal Tugas Bab 1 - Berpikir Komputasional (Struktur Data).docx",
+              "path": "materials/kelas-x/semester-ganjil/bab-01-berpikir-komputasional/Soal Tugas Bab 1 - Berpikir Komputasional (Struktur Data).docx",
+              "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+              "extension": "docx",
+              "category": "Tugas",
+              "description": "Kegiatan dan latihan untuk BAB 1: Berpikir Komputasional.",
+              "previewable": false
+            },
+            {
+              "id": "x-bab-01-struktur-data-python-kelas-x-list-tuple-dictionary-set-ipynb",
+              "name": "Struktur_Data_Python_Kelas_X_List_Tuple_Dictionary_Set.ipynb",
+              "path": "materials/kelas-x/semester-ganjil/bab-01-berpikir-komputasional/Struktur_Data_Python_Kelas_X_List_Tuple_Dictionary_Set.ipynb",
+              "type": "application/x-ipynb+json",
+              "extension": "ipynb",
+              "category": "Praktikum",
+              "description": "Praktikum untuk BAB 1: Berpikir Komputasional.",
+              "previewable": true
+            },
+            {
+              "id": "x-bab-01-struktur-data-python-kelas-x-list-tuple-dictionary-set-pdf",
+              "name": "Struktur_Data_Python_Kelas_X_List_Tuple_Dictionary_Set.pdf",
+              "path": "materials/kelas-x/semester-ganjil/bab-01-berpikir-komputasional/Struktur_Data_Python_Kelas_X_List_Tuple_Dictionary_Set.pdf",
+              "type": "application/pdf",
+              "extension": "pdf",
+              "category": "Materi",
+              "description": "Bahan pembelajaran untuk BAB 1: Berpikir Komputasional.",
+              "previewable": true
+            }
+          ],
+          "references": []
+        },
+        {
+          "id": "x-bab-02",
+          "number": 2,
+          "title": "Literasi Digital",
+          "description": "Materi pembelajaran KKA sesuai program semester kelas X.",
+          "totalJP": 8,
+          "learningObjectives": [
+            "Memahami konsep Literasi Digital dan pembuatan Konten Digital/Multimedia",
+            "Memanfaatkan aplikasi editing multimedia (CapCut) untuk kreasi konten digital yang efektif"
+          ],
+          "files": [
+            {
+              "id": "x-bab-02-1-penggunaan-mesin-pencari-untuk-melakukan-riset-pptx",
+              "name": "1. Penggunaan Mesin Pencari untuk Melakukan Riset.pptx",
+              "path": "materials/kelas-x/semester-ganjil/bab-02-literasi-digital/1. Penggunaan Mesin Pencari untuk Melakukan Riset.pptx",
+              "type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+              "extension": "pptx",
+              "category": "Materi",
+              "description": "Bahan pembelajaran untuk BAB 2: Literasi Digital.",
+              "previewable": false
+            },
+            {
+              "id": "x-bab-02-2-cara-membaca-lateral-untuk-mengevaluasi-informasi-digital-pptx",
+              "name": "2. Cara Membaca Lateral untuk Mengevaluasi Informasi Digital.pptx",
+              "path": "materials/kelas-x/semester-ganjil/bab-02-literasi-digital/2. Cara Membaca Lateral untuk Mengevaluasi Informasi Digital.pptx",
+              "type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+              "extension": "pptx",
+              "category": "Materi",
+              "description": "Bahan pembelajaran untuk BAB 2: Literasi Digital.",
+              "previewable": false
+            },
+            {
+              "id": "x-bab-02-3-mengevaluasi-kebenaran-konten-menggunakan-verifikasi-teks-gambar-dan-video-pptx",
+              "name": "3. Mengevaluasi Kebenaran Konten Menggunakan Verifikasi Teks, Gambar, dan Video.pptx",
+              "path": "materials/kelas-x/semester-ganjil/bab-02-literasi-digital/3. Mengevaluasi Kebenaran Konten Menggunakan Verifikasi Teks, Gambar, dan Video.pptx",
+              "type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+              "extension": "pptx",
+              "category": "Materi",
+              "description": "Bahan pembelajaran untuk BAB 2: Literasi Digital.",
+              "previewable": false
+            },
+            {
+              "id": "x-bab-02-literasi-digital-kelas-x-pptx",
+              "name": "Literasi Digital Kelas X.pptx",
+              "path": "materials/kelas-x/semester-ganjil/bab-02-literasi-digital/Literasi Digital Kelas X.pptx",
+              "type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+              "extension": "pptx",
+              "category": "Materi",
+              "description": "Bahan pembelajaran untuk BAB 2: Literasi Digital.",
+              "previewable": false
+            },
+            {
+              "id": "x-bab-02-tugas-kelompok-kelas-x-verifikasi-konten-digital-docx",
+              "name": "Tugas_Kelompok_Kelas_X_Verifikasi_Konten_Digital.docx",
+              "path": "materials/kelas-x/semester-ganjil/bab-02-literasi-digital/Tugas_Kelompok_Kelas_X_Verifikasi_Konten_Digital.docx",
+              "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+              "extension": "docx",
+              "category": "Tugas",
+              "description": "Kegiatan dan latihan untuk BAB 2: Literasi Digital.",
+              "previewable": false
+            }
+          ],
+          "references": []
+        },
+        {
+          "id": "x-bab-03",
+          "number": 3,
+          "title": "Algoritma Pemrograman",
+          "description": "Materi pembelajaran KKA sesuai program semester kelas X.",
+          "totalJP": 12,
+          "learningObjectives": [
+            "Memahami konsep dasar Algoritma Pemrograman dan pembuatan Flowchart",
+            "Mengenal sintaks dasar bahasa pemrograman Python (Variabel, Tipe Data, Operator)",
+            "Menerapkan struktur kontrol keputusan dan perulangan dalam bahasa Python",
+            "Membuat program sederhana menggunakan bahasa Python untuk menyelesaikan masalah kontekstual"
+          ],
+          "files": [
+            {
+              "id": "x-bab-03-01-konsep-algoritma-ipo-pseudocode-checkpoint-ipynb",
+              "name": "01_Konsep_Algoritma_IPO_Pseudocode-checkpoint.ipynb",
+              "path": "materials/kelas-x/semester-ganjil/bab-03-algoritma-pemrograman/.ipynb_checkpoints/01_Konsep_Algoritma_IPO_Pseudocode-checkpoint.ipynb",
+              "type": "application/x-ipynb+json",
+              "extension": "ipynb",
+              "category": "Praktikum",
+              "description": "Praktikum untuk BAB 3: Algoritma Pemrograman.",
+              "previewable": true
+            },
+            {
+              "id": "x-bab-03-03-variabel-tipe-data-operator-python-checkpoint-ipynb",
+              "name": "03_Variabel_Tipe_Data_Operator_Python-checkpoint.ipynb",
+              "path": "materials/kelas-x/semester-ganjil/bab-03-algoritma-pemrograman/.ipynb_checkpoints/03_Variabel_Tipe_Data_Operator_Python-checkpoint.ipynb",
+              "type": "application/x-ipynb+json",
+              "extension": "ipynb",
+              "category": "Praktikum",
+              "description": "Praktikum untuk BAB 3: Algoritma Pemrograman.",
+              "previewable": true
+            },
+            {
+              "id": "x-bab-03-05-perulangan-for-while-checkpoint-ipynb",
+              "name": "05_Perulangan_for_while-checkpoint.ipynb",
+              "path": "materials/kelas-x/semester-ganjil/bab-03-algoritma-pemrograman/.ipynb_checkpoints/05_Perulangan_for_while-checkpoint.ipynb",
+              "type": "application/x-ipynb+json",
+              "extension": "ipynb",
+              "category": "Praktikum",
+              "description": "Praktikum untuk BAB 3: Algoritma Pemrograman.",
+              "previewable": true
+            },
+            {
+              "id": "x-bab-03-06-proyek-testing-debugging-presentasi-checkpoint-ipynb",
+              "name": "06_Proyek_Testing_Debugging_Presentasi-checkpoint.ipynb",
+              "path": "materials/kelas-x/semester-ganjil/bab-03-algoritma-pemrograman/.ipynb_checkpoints/06_Proyek_Testing_Debugging_Presentasi-checkpoint.ipynb",
+              "type": "application/x-ipynb+json",
+              "extension": "ipynb",
+              "category": "Praktikum",
+              "description": "Praktikum untuk BAB 3: Algoritma Pemrograman.",
+              "previewable": true
+            },
+            {
+              "id": "x-bab-03-01-konsep-algoritma-ipo-pseudocode-ipynb",
+              "name": "01_Konsep_Algoritma_IPO_Pseudocode.ipynb",
+              "path": "materials/kelas-x/semester-ganjil/bab-03-algoritma-pemrograman/01_Konsep_Algoritma_IPO_Pseudocode.ipynb",
+              "type": "application/x-ipynb+json",
+              "extension": "ipynb",
+              "category": "Praktikum",
+              "description": "Praktikum untuk BAB 3: Algoritma Pemrograman.",
+              "previewable": true
+            },
+            {
+              "id": "x-bab-03-01-konsep-algoritma-ipo-pseudocode-pptx",
+              "name": "01_Konsep_Algoritma_IPO_Pseudocode.pptx",
+              "path": "materials/kelas-x/semester-ganjil/bab-03-algoritma-pemrograman/01_Konsep_Algoritma_IPO_Pseudocode.pptx",
+              "type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+              "extension": "pptx",
+              "category": "Materi",
+              "description": "Bahan pembelajaran untuk BAB 3: Algoritma Pemrograman.",
+              "previewable": false
+            },
+            {
+              "id": "x-bab-03-02-flowchart-dan-logika-algoritma-ipynb",
+              "name": "02_Flowchart_dan_Logika_Algoritma.ipynb",
+              "path": "materials/kelas-x/semester-ganjil/bab-03-algoritma-pemrograman/02_Flowchart_dan_Logika_Algoritma.ipynb",
+              "type": "application/x-ipynb+json",
+              "extension": "ipynb",
+              "category": "Praktikum",
+              "description": "Praktikum untuk BAB 3: Algoritma Pemrograman.",
+              "previewable": true
+            },
+            {
+              "id": "x-bab-03-02-flowchart-dan-logika-algoritma-pptx",
+              "name": "02_Flowchart_dan_Logika_Algoritma.pptx",
+              "path": "materials/kelas-x/semester-ganjil/bab-03-algoritma-pemrograman/02_Flowchart_dan_Logika_Algoritma.pptx",
+              "type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+              "extension": "pptx",
+              "category": "Materi",
+              "description": "Bahan pembelajaran untuk BAB 3: Algoritma Pemrograman.",
+              "previewable": false
+            },
+            {
+              "id": "x-bab-03-03-variabel-tipe-data-operator-python-ipynb",
+              "name": "03_Variabel_Tipe_Data_Operator_Python.ipynb",
+              "path": "materials/kelas-x/semester-ganjil/bab-03-algoritma-pemrograman/03_Variabel_Tipe_Data_Operator_Python.ipynb",
+              "type": "application/x-ipynb+json",
+              "extension": "ipynb",
+              "category": "Praktikum",
+              "description": "Praktikum untuk BAB 3: Algoritma Pemrograman.",
+              "previewable": true
+            },
+            {
+              "id": "x-bab-03-03-variabel-tipe-data-operator-python-pptx",
+              "name": "03_Variabel_Tipe_Data_Operator_Python.pptx",
+              "path": "materials/kelas-x/semester-ganjil/bab-03-algoritma-pemrograman/03_Variabel_Tipe_Data_Operator_Python.pptx",
+              "type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+              "extension": "pptx",
+              "category": "Materi",
+              "description": "Bahan pembelajaran untuk BAB 3: Algoritma Pemrograman.",
+              "previewable": false
+            },
+            {
+              "id": "x-bab-03-04-keputusan-if-elif-else-ipynb",
+              "name": "04_Keputusan_if_elif_else.ipynb",
+              "path": "materials/kelas-x/semester-ganjil/bab-03-algoritma-pemrograman/04_Keputusan_if_elif_else.ipynb",
+              "type": "application/x-ipynb+json",
+              "extension": "ipynb",
+              "category": "Praktikum",
+              "description": "Praktikum untuk BAB 3: Algoritma Pemrograman.",
+              "previewable": true
+            },
+            {
+              "id": "x-bab-03-04-keputusan-if-elif-else-pptx",
+              "name": "04_Keputusan_if_elif_else.pptx",
+              "path": "materials/kelas-x/semester-ganjil/bab-03-algoritma-pemrograman/04_Keputusan_if_elif_else.pptx",
+              "type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+              "extension": "pptx",
+              "category": "Materi",
+              "description": "Bahan pembelajaran untuk BAB 3: Algoritma Pemrograman.",
+              "previewable": false
+            },
+            {
+              "id": "x-bab-03-05-perulangan-for-while-ipynb",
+              "name": "05_Perulangan_for_while.ipynb",
+              "path": "materials/kelas-x/semester-ganjil/bab-03-algoritma-pemrograman/05_Perulangan_for_while.ipynb",
+              "type": "application/x-ipynb+json",
+              "extension": "ipynb",
+              "category": "Praktikum",
+              "description": "Praktikum untuk BAB 3: Algoritma Pemrograman.",
+              "previewable": true
+            },
+            {
+              "id": "x-bab-03-05-perulangan-for-while-pptx",
+              "name": "05_Perulangan_for_while.pptx",
+              "path": "materials/kelas-x/semester-ganjil/bab-03-algoritma-pemrograman/05_Perulangan_for_while.pptx",
+              "type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+              "extension": "pptx",
+              "category": "Materi",
+              "description": "Bahan pembelajaran untuk BAB 3: Algoritma Pemrograman.",
+              "previewable": false
+            },
+            {
+              "id": "x-bab-03-06-proyek-testing-debugging-presentasi-ipynb",
+              "name": "06_Proyek_Testing_Debugging_Presentasi.ipynb",
+              "path": "materials/kelas-x/semester-ganjil/bab-03-algoritma-pemrograman/06_Proyek_Testing_Debugging_Presentasi.ipynb",
+              "type": "application/x-ipynb+json",
+              "extension": "ipynb",
+              "category": "Praktikum",
+              "description": "Praktikum untuk BAB 3: Algoritma Pemrograman.",
+              "previewable": true
+            },
+            {
+              "id": "x-bab-03-06-proyek-testing-debugging-presentasi-pptx",
+              "name": "06_Proyek_Testing_Debugging_Presentasi.pptx",
+              "path": "materials/kelas-x/semester-ganjil/bab-03-algoritma-pemrograman/06_Proyek_Testing_Debugging_Presentasi.pptx",
+              "type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+              "extension": "pptx",
+              "category": "Materi",
+              "description": "Bahan pembelajaran untuk BAB 3: Algoritma Pemrograman.",
+              "previewable": false
+            },
+            {
+              "id": "x-bab-03-latihan-studi-kasus-flowchart-ipo-pseudocode-docx",
+              "name": "Latihan_Studi_Kasus_Flowchart_IPO_Pseudocode.docx",
+              "path": "materials/kelas-x/semester-ganjil/bab-03-algoritma-pemrograman/Latihan_Studi_Kasus_Flowchart_IPO_Pseudocode.docx",
+              "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+              "extension": "docx",
+              "category": "Tugas",
+              "description": "Kegiatan dan latihan untuk BAB 3: Algoritma Pemrograman.",
+              "previewable": false
+            }
+          ],
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "genap",
+      "name": "Semester Genap",
+      "chapters": [
+        {
+          "id": "x-bab-04",
+          "number": 4,
+          "title": "Analisis Data dan Pengolahan Basis Data",
+          "description": "Materi pembelajaran KKA sesuai program semester kelas X.",
+          "totalJP": 8,
+          "learningObjectives": [
+            "Memahami konsep dasar Analisis Data dan pengolahan data sederhana",
+            "Menganalisis dan menyajikan data menggunakan teknik pengolahan data yang tepat"
+          ],
+          "files": [],
+          "references": []
+        },
+        {
+          "id": "x-bab-05",
+          "number": 5,
+          "title": "Pemanfaatan dan Pengembangan AI",
+          "description": "Materi pembelajaran KKA sesuai program semester kelas X.",
+          "totalJP": 6,
+          "learningObjectives": [
+            "Menjelaskan konsep pemanfaatan dan perkembangan Kecerdasan Artifisial (AI)",
+            "Mengidentifikasi penerapan AI dalam berbagai bidang kehidupan sehari-hari"
+          ],
+          "files": [],
+          "references": []
+        },
+        {
+          "id": "x-bab-06",
+          "number": 6,
+          "title": "Literasi dan Etika AI",
+          "description": "Materi pembelajaran KKA sesuai program semester kelas X.",
+          "totalJP": 6,
+          "learningObjectives": [
+            "Memahami literasi AI, etika penggunaan AI, dan isu-isu Keamanan Data",
+            "Menganalisis dampak etis dari penggunaan teknologi AI dalam masyarakat"
+          ],
+          "files": [],
+          "references": []
+        },
+        {
+          "id": "x-bab-07",
+          "number": 7,
+          "title": "Database",
+          "description": "Materi pembelajaran KKA sesuai program semester kelas X.",
+          "totalJP": 10,
+          "learningObjectives": [
+            "Memahami konsep Relational Database Management System (RDBMS) dan pengoperasian XAMPP",
+            "Menerapkan perintah dasar SQL (DDL dan DML) pada basis data MySQL",
+            "Membuat dan mengelola basis data MySQL sederhana untuk studi kasus proyek kecil"
+          ],
+          "files": [],
+          "references": []
+        }
+      ]
+    }
+  ]
+}
