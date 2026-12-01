@@ -30,7 +30,7 @@ function stats() {
   return { chapters: chapters.length, files: fileCount, complete: chapters.length ? Math.round(chapters.filter(item => item.chapter.files.length).length / chapters.length * 100) : 0 };
 }
 function footer() {
-  return `<div class="footer-inner"><div><strong>KKA Learning Repository</strong><p>Koding dan Kecerdasan Artifisial · Tahun Pelajaran ${ACADEMIC_YEAR}</p></div><div class="footer-links">${isRepositoryConfigured() ? repositoryLink() : '<span class="muted">Repository belum dikonfigurasi</span>'}<span>© ${new Date().getFullYear()} · Materi mengikuti hak pemiliknya.</span></div></div>`;
+  return `<div class="footer-inner"><div><strong>KKA Learning Repository</strong><p>Koding dan Kecerdasan Artifisial · Tahun Pelajaran ${ACADEMIC_YEAR}</p></div><div class="footer-links">${isRepositoryConfigured() ? repositoryLink() : '<span class="muted">Repository belum dikonfigurasi</span>'}<span>© ${new Date().getFullYear()} Triagantara Group · Materi mengikuti hak pemiliknya.</span></div></div>`;
 }
 function renderDashboard() {
   const stat = stats();
