@@ -59,3 +59,73 @@
   .hero-search .button{padding:0 7px;font-size:10px}
   .class-emblem{display:none}
 }
+
+/* Larger, responsive type scale with clearer roles for headings, body copy, and labels. */
+body{font-size:16px;line-height:1.65}
+.nav-link,.class-link{font-size:14px}
+.nav-label,.eyebrow,.availability,.summary-label{font-size:11px}
+.global-search input,.hero-search input,.catalog-search input{font-size:14px}
+.hero-copy>p,.page-heading p{font-size:16px;line-height:1.6}
+.hero h1{font-size:clamp(38px,4.4vw,56px);line-height:1.12}
+.section-heading h2{font-size:23px}
+.class-card h3{font-size:18px}
+.class-card p,.chapter-card>p,.result-card>p{font-size:13px;line-height:1.6}
+.class-card-arrow,.text-link{font-size:13px}
+.stat-card strong{font-size:24px}
+.stat-card div>span{font-size:13px}
+.academic-pill,.section-count{font-size:12px}
+.page-heading h1{font-size:clamp(30px,3.2vw,40px)}
+.chapter-card h3,.assessment-copy strong{font-size:17px}
+.chapter-number,.availability,.chapter-meta,.assessment-copy small{font-size:12px}
+.semester-tab{font-size:14px}
+.chapter-summary strong{font-size:17px}
+.objective-list li{font-size:14px;line-height:1.55}
+.file-title-row h3{font-size:14px}
+.file-info p{font-size:12px}
+.file-tags span,.file-extension{font-size:11px}
+.file-toolbar input,.file-toolbar select,.filter-row select{font-size:13px}
+.filter-row label span,.result-context span{font-size:12px}
+.result-card h2{font-size:18px}
+.about-panel p{font-size:15px;line-height:1.7}
+.footer-inner{font-size:12px}
+.footer-inner strong{font-size:14px}
+.assessment-card{min-height:112px;padding:18px;gap:16px}
+.class-card{min-height:184px;padding:23px}
+.chapter-card{min-height:220px;padding:20px}
+.stat-card{min-height:100px;padding:19px}
+.section-block{margin-top:44px}
+.class-grid,.stats-grid,.chapter-grid,.assessment-grid{gap:18px}
+
+@media(max-width:800px){
+  .main-content{padding-top:30px}
+  .class-grid,.stats-grid,.chapter-grid,.assessment-grid{gap:14px}
+  .class-card{padding:19px}
+}
+@media(max-width:560px){
+  body{font-size:15px;line-height:1.6}
+  .main-content{padding-top:24px}
+  .hero{min-height:290px;padding:27px 20px}
+  .hero h1{font-size:clamp(34px,9vw,42px)}
+  .hero-copy>p,.page-heading p{font-size:15px}
+  .section-heading h2{font-size:21px}
+  .page-heading h1{font-size:30px}
+  .chapter-heading h1{font-size:27px}
+  .class-card{min-height:146px;padding:17px}
+  .class-card h3{font-size:17px}
+  .stat-card{min-height:78px;padding:14px}
+  .stat-card strong{font-size:21px}
+  .chapter-card{min-height:200px;padding:17px}
+  .chapter-card h3{font-size:16px}
+  .assessment-card{min-height:94px;padding:15px}
+  .objective-list li{font-size:13px}
+  .file-title-row h3{font-size:13px}
+  .file-actions .button{font-size:12px}
+  .result-card h2{font-size:16px}
+  .footer-inner{font-size:12px}
+  .section-block{margin-top:36px}
+}
+@media(max-width:360px){
+  .hero h1{font-size:32px}
+  .page-heading h1{font-size:27px}
+  .class-card{min-height:140px}
+}
