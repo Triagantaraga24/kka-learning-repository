@@ -38,7 +38,8 @@ export async function loadGameQuestions(gameId) {
   const rows = await result.json();
   const invalid = !Array.isArray(rows) || rows.length === 0 || rows.some(q =>
       !q.id || !q.classLevel || !q.difficulty || !q.question || !Array.isArray(q.options) ||
-      !q.options.includes(q.correctAnswer) || !q.explanation || !q.hint
+      !q.options.includes(q.correctAnswer) || !q.explanation || !q.hint ||
+      (q.codeOptions !== undefined && (!Array.isArray(q.codeOptions) || q.codeOptions.some(option => typeof option !== 'string' || !q.options.includes(option))))
   );
   if (invalid) throw new Error(`Schema soal ${game.title} tidak valid.`);
   questions[game.id] = rows;
@@ -67,11 +68,52 @@ function renderPlay(game) {
 
   const question = state.items[state.index];
   const answered = state.answerIndex !== null;
-  return `<a class="text-link" href="#/arcade">← Keluar game</a><section class="play-panel"><div class="play-top"><span>${escapeHtml(game.title)}</span><span>Soal ${state.index + 1}/${state.items.length} · Skor ${state.score}</span></div><div class="progress-track" role="progressbar" aria-label="Progress permainan" aria-valuemin="0" aria-valuemax="${state.items.length}" aria-valuenow="${state.index}"><span style="width:${state.index / state.items.length * 100}%"></span></div><h1>${escapeHtml(question.question).replace(/\n/g, '<br>')}</h1><button class="hint-button" data-game-hint ${state.hintShown ? 'aria-expanded="true"' : 'aria-expanded="false"'}>💡 Petunjuk</button><p class="hint-copy" ${state.hintShown ? '' : 'hidden'}>${escapeHtml(question.hint)}</p><div class="answer-options">${question.options.map((option, index) => {
+  return `<a class="text-link" href="#/arcade">← Keluar game</a><section class="play-panel"><div class="play-top"><span>${escapeHtml(game.title)}</span><span>Soal ${state.index + 1}/${state.items.length} · Skor ${state.score}</span></div><div class="progress-track" role="progressbar" aria-label="Progress permainan" aria-valuemin="0" aria-valuemax="${state.items.length}" aria-valuenow="${state.index}"><span style="width:${state.index / state.items.length * 100}%"></span></div><div class="question-content">${renderQuestionContent(question.question)}</div><button class="hint-button" data-game-hint ${state.hintShown ? 'aria-expanded="true"' : 'aria-expanded="false"'}>💡 Petunjuk</button><p class="hint-copy" ${state.hintShown ? '' : 'hidden'}>${escapeHtml(question.hint)}</p><div class="answer-options">${question.options.map((option, index) => {
     const isCorrect = option === question.correctAnswer;
     const selectedWrong = answered && index === state.answerIndex && !state.answerCorrect;
-    return `<button class="answer-option ${answered && isCorrect ? 'correct' : ''} ${selectedWrong ? 'wrong' : ''}" data-answer="${index}" ${answered ? 'disabled' : ''}>${escapeHtml(option)}</button>`;
+    return `<button class="answer-option ${answered && isCorrect ? 'correct' : ''} ${selectedWrong ? 'wrong' : ''}" data-answer="${index}" ${answered ? 'disabled' : ''}>${renderAnswerOption(option, question)}</button>`;
   }).join('')}</div><div class="answer-feedback" aria-live="polite">${answered ? `<strong>${state.answerCorrect ? 'Benar! +100 poin' : 'Belum tepat.'}</strong><p>${escapeHtml(question.explanation)}</p>` : ''}</div><button class="button button-primary next-button" data-game-next ${answered ? '' : 'hidden'}>${state.index === state.items.length - 1 ? 'Lihat hasil' : 'Soal berikutnya'}</button></section>`;
+}
+
+function isPythonCode(block) {
+  const lines = block.trim().split('\n');
+  const codeLine = /^(?:\s{4,})?(?:#|@|\w+\s*(?:=|\+=|-=|\*=|\/=)|(?:if|elif|else|for|while|def|class|return|print|import|from|with|try|except|finally|raise|pass|break|continue)\b|[\w.]+\s*\()/;
+  return lines.length > 1 ? lines.some(line => codeLine.test(line)) && lines.every(line => !line.trim() || codeLine.test(line) || /^\s/.test(line)) : codeLine.test(lines[0]);
+}
+
+function highlightPython(source) {
+  const token = /#[^\n]*|(?:'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*")|\b(?:False|None|True|and|as|assert|async|await|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|nonlocal|not|or|pass|raise|return|try|while|with|yield)\b|\b(?:abs|all|any|bool|dict|enumerate|float|input|int|len|list|map|max|min|print|range|set|str|sum|tuple|type|zip)\b|\b\d+(?:\.\d+)?\b|(?:\/\/\=|\*\*\=|==|!=|<=|>=|\+=|-=|\*=|\/=|\/\/|\+|-|\*|\/|%|=|<|>)|\b[A-Za-z_]\w*\b/g;
+  const classes = [
+    ['comment', /^#/], ['string', /^(?:'|")/], ['keyword', /^(?:False|None|True|and|as|assert|async|await|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|nonlocal|not|or|pass|raise|return|try|while|with|yield)$/],
+    ['builtin', /^(?:abs|all|any|bool|dict|enumerate|float|input|int|len|list|map|max|min|print|range|set|str|sum|tuple|type|zip)$/], ['number', /^\d/], ['operator', /^(?:==|!=|<=|>=|\+=|-=|\*=|\/=|\/\/=|\*\*=|[+\-*\/%=<>])$/]
+  ];
+  let output = '', cursor = 0;
+  for (const match of source.matchAll(token)) {
+    output += escapeHtml(source.slice(cursor, match.index));
+    const text = match[0], kind = classes.find(([, pattern]) => pattern.test(text))?.[0];
+    output += kind ? `<span class="syntax-${kind}">${escapeHtml(text)}</span>` : escapeHtml(text);
+    cursor = match.index + text.length;
+  }
+  output += escapeHtml(source.slice(cursor));
+  return output;
+}
+
+function renderQuestionContent(value) {
+  const blocks = String(value).split(/\n\s*\n/);
+  const codeIndex = blocks.findIndex(isPythonCode);
+  if (codeIndex < 0) return `<h1 class="question-prompt">${escapeHtml(value).replace(/\n/g, '<br>')}</h1>`;
+  const prompt = blocks.slice(0, codeIndex).join('\n\n').trim();
+  const source = blocks.slice(codeIndex).join('\n\n').trimEnd();
+  return `${prompt ? `<h1 class="question-prompt">${escapeHtml(prompt).replace(/\n/g, '<br>')}</h1>` : '<h1 class="question-prompt">Perhatikan potongan kode berikut.</h1>'}<figure class="question-code"><figcaption>Python${state.game.id === 'bug-hunter' ? ' · Kode tantangan' : ''}</figcaption><pre tabindex="0" aria-label="Kode Python, gunakan tombol panah untuk menggulir secara horizontal"><code class="language-python">${highlightPython(source)}</code></pre></figure>`;
+}
+
+function renderAnswerOption(value, question) {
+  const option = String(value);
+  // Code typography is opt-in per question; never infer it from ordinary answer text.
+  if (Array.isArray(question.codeOptions) && question.codeOptions.includes(option)) {
+    return `<code class="answer-code language-python">${highlightPython(option)}</code>`;
+  }
+  return escapeHtml(option);
 }
 
 function shuffled(items) {
@@ -106,10 +148,12 @@ function generatedQuestions(gameId) {
       { code: 'nilai = 8\nprint(total)', answer: 'Name Error', why: 'Nama total belum pernah didefinisikan.' },
       { code: "umur = 16\nprint(umur + '1')", answer: 'Type Error', why: 'Integer dan string tidak dapat dijumlahkan langsung.' },
       { code: 'if skor > 75\n    print("Lulus")', answer: 'Syntax Error', why: 'Baris if memerlukan tanda titik dua di akhir kondisi.' },
-      { code: 'for i in range(3):\nprint(i)', answer: 'Indentation Error', why: 'Isi blok for harus ditulis menjorok ke dalam.' }
+      { code: 'for i in range(3):\n    print(i)', answer: 'Indentasi valid', why: 'Baris print merupakan isi blok for karena menjorok empat spasi.' }
     ];
     const item = cases[Math.floor(Math.random() * cases.length)];
-    const options = shuffled(['Syntax Error', 'Name Error', 'Type Error', 'Indentation Error']);
+    const options = item.answer === 'Indentasi valid'
+      ? shuffled(['Indentasi valid', 'Syntax Error', 'Name Error', 'Type Error'])
+      : shuffled(['Syntax Error', 'Name Error', 'Type Error', 'Indentation Error']);
     return [{ ...base, id, question: `Temukan jenis error pada kode berikut:\n\n${item.code}`, options, correctAnswer: item.answer, explanation: item.why, hint: 'Periksa nama variabel, tipe data, tanda baca, dan indentasi.' }];
   }
   if (gameId === 'ai-detective') {

@@ -74,6 +74,21 @@ p,li,.hero-copy>p,.page-heading p,.class-card p,.chapter-card>p,.result-card>p,.
 .file-info p{-webkit-line-clamp:unset;display:block;white-space:normal}
 .file-title-row h3,.file-tags,.academic-pill,.section-count,.breadcrumbs,.nav-label,.footer-inner,.sidebar-note,.semester-tab,.viewer-header h2{white-space:normal;overflow-wrap:anywhere}
 .file-title-row h3,.viewer-header h2{overflow:visible;text-overflow:clip}
+.question-prompt{margin:8px 0 18px;font-size:clamp(1.125rem,2.5vw,1.5rem);line-height:1.5;overflow-wrap:anywhere}
+.question-code{min-width:0;max-width:100%;margin:0 0 22px;overflow:hidden;border:1px solid var(--border);border-radius:12px;background:var(--soft)}
+.question-code figcaption{padding:9px 14px;border-bottom:1px solid var(--border);color:var(--secondary);font-size:.75rem;font-weight:600;letter-spacing:.04em}
+.question-code pre{max-width:100%;margin:0;padding:16px;overflow-x:auto;overscroll-behavior-inline:contain;tab-size:4;-moz-tab-size:4}
+.question-code code{font-family:"JetBrains Mono","Ubuntu Mono","Cascadia Code",Consolas,monospace;font-size:.9rem;line-height:1.7;font-variant-ligatures:none;white-space:pre}
+.question-code .syntax-keyword{color:var(--primary);font-weight:600}
+.question-code .syntax-string{color:var(--success)}
+.question-code .syntax-number{color:#6941a5}
+.question-code .syntax-comment{color:var(--secondary);font-style:italic}
+.question-code .syntax-builtin{color:#00627a;font-weight:500}
+.question-code .syntax-operator{color:var(--danger)}
+.answer-code{font-family:"JetBrains Mono","Ubuntu Mono","Cascadia Code",Consolas,monospace;font-size:.88em;font-variant-ligatures:none;white-space:pre-wrap;overflow-wrap:anywhere}
+html[data-theme=dark] .question-code .syntax-number{color:#c4a7ff}
+html[data-theme=dark] .question-code .syntax-builtin{color:#67d5e8}
+@media(max-width:560px){.question-code pre{padding:13px}.question-code code{font-size:.82rem}}
 .topbar{height:auto;min-height:72px}
 .topbar-inner{height:auto;min-height:72px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
 .hero-search{height:auto;min-height:46px;flex-wrap:wrap;padding-top:5px;padding-bottom:5px}
