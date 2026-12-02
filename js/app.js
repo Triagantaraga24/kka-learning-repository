@@ -12,6 +12,12 @@ import { escapeHtml, formatNumber, highlight, icon, setTheme, showToast } from '
 import { getProfile, saveProfile, avatarFace } from './profile.js';
 
 const main = document.querySelector('#main-content');
+document.addEventListener('pointerdown', () => {
+  document.documentElement.dataset.inputModality = 'pointer';
+}, true);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Tab') document.documentElement.dataset.inputModality = 'keyboard';
+}, true);
 let repository;
 let searchQuery = new URLSearchParams(location.hash.split('?')[1] || '').get('q') || '';
 let sidebarOpen = false;

@@ -64,6 +64,7 @@ p,li,.hero-copy>p,.page-heading p,.class-card p,.chapter-card>p,.result-card>p,.
 .class-card h3,.chapter-card h3,.section-heading h2,.objectives-panel h2,.assessment-copy strong,.game-intro h1,.game-summary h1{line-height:1.3}
 .button-primary,.brand-mark{color:var(--on-primary,#fff)}
 :focus-visible{outline:3px solid var(--focus,#2858c7)!important;outline-offset:3px}
+html[data-input-modality="pointer"] :focus-visible{outline:none!important;box-shadow:none!important}
 .class-card-x .class-card-icon{color:var(--primary)}
 .class-card-xi .class-card-icon{color:#5941a8}
 .class-card-xii .class-card-icon{color:#087252}
