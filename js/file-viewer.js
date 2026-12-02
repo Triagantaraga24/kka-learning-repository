@@ -1,8 +1,14 @@
 import { assetUrl, isRepositoryConfigured, REPOSITORY_URL } from './config.js';
 import { extOf, escapeHtml, fileHref, showToast } from './utils.js';
 
-const previewTypes = new Set(['pdf', 'png', 'jpg', 'jpeg', 'webp', 'txt', 'md', 'py', 'js', 'html', 'css', 'csv', 'mp4', 'webm', 'mp3', 'wav']);
+const previewTypes = new Set(['pdf', 'png', 'jpg', 'jpeg', 'webp', 'avif', 'txt', 'md', 'py', 'js', 'html', 'css', 'csv', 'mp4', 'webm', 'mp3', 'wav']);
 export function canPreview(file) { return file.previewable !== false && previewTypes.has((file.extension || extOf(file.name)).toLowerCase()); }
+
+function responsiveSrcset(entries = []) {
+  if (!Array.isArray(entries)) return '';
+  return entries.filter(item => item && typeof item.path === 'string' && !item.path.split('/').includes('..') && Number.isInteger(item.width) && item.width > 0)
+    .map(item => `${assetUrl(item.path)} ${item.width}w`).map(escapeHtml).join(', ');
+}
 
 export async function openFilePreview(file) {
   if (!canPreview(file)) { showToast('Format ini tidak dapat dipratinjau di browser. Silakan unduh file.', 'warning'); return; }
@@ -14,10 +20,17 @@ export async function openFilePreview(file) {
   const url = fileHref(file);
   try {
     if (ext === 'pdf') content.innerHTML = `<iframe class="preview-frame" src="${url}" title="Pratinjau ${escapeHtml(file.name)}" loading="lazy"></iframe>`;
-    else if (['png', 'jpg', 'jpeg', 'webp'].includes(ext)) content.innerHTML = `<img class="preview-image" src="${url}" alt="${escapeHtml(file.description || file.name)}" loading="lazy">`;
+    else if (['png', 'jpg', 'jpeg', 'webp', 'avif'].includes(ext)) {
+      const images = file.responsiveImages || {};
+      const sizes = escapeHtml(file.imageSizes || '(max-width: 600px) 100vw, 900px');
+      const avif = responsiveSrcset(images.avif);
+      const webp = responsiveSrcset(images.webp);
+      const fallback = responsiveSrcset(images.fallback);
+      content.innerHTML = `<picture class="preview-picture">${avif ? `<source type="image/avif" srcset="${avif}" sizes="${sizes}">` : ''}${webp ? `<source type="image/webp" srcset="${webp}" sizes="${sizes}">` : ''}<img class="preview-image" src="${url}"${fallback ? ` srcset="${fallback}" sizes="${sizes}"` : ''} alt="${escapeHtml(file.description || file.name)}" loading="lazy" decoding="async" fetchpriority="low"></picture>`;
+    }
     else if (['mp4', 'webm', 'mp3', 'wav'].includes(ext)) {
       const media = document.createElement(['mp3', 'wav'].includes(ext) ? 'audio' : 'video');
-      media.controls = true; media.preload = 'metadata'; media.src = url; media.className = 'preview-media'; content.append(media);
+      media.controls = true; media.preload = 'none'; media.src = url; media.className = 'preview-media'; content.append(media);
     } else {
       const response = await fetch(assetUrl(file.path));
       if (!response.ok) throw new Error(`HTTP ${response.status}`);

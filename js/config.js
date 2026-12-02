@@ -1,4 +1,5 @@
-export const APP_BASE = new URL('../', import.meta.url);
+const appEntry = typeof document === 'undefined' ? null : document.querySelector('script[data-app-root]');
+export const APP_BASE = new URL('../', appEntry?.src || import.meta.url);
 export const REPOSITORY_URL = 'https://github.com/USERNAME/REPOSITORY';
 export const ACADEMIC_YEAR = '2026/2027';
 

@@ -3,6 +3,7 @@ export function getRoute() {
   if (!parts.length || parts[0] === 'dashboard') return { page: 'dashboard' };
   if (parts[0] === 'tentang') return { page: 'about' };
   if (parts[0] === 'semua-materi') return { page: 'all' };
+  if (parts[0] === 'arcade') return { page: 'arcade', gameId: parts[1] || null };
   if (parts[0] === 'asesmen' && ['sts','sas','usp'].includes(parts[1])) return { page: 'assessment', assessmentType: parts[1] };
   if (parts[0] === 'kelas' && parts[1]) {
     const assessmentIndex = parts.indexOf('asesmen', 2);

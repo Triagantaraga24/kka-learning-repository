@@ -31,10 +31,22 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
+      - name: Set up Node.js for production bundling
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install build tool
+        run: npm ci
+
+      - name: Bundle and minify site
+        run: npm run build
+
       - name: Upload Website
         uses: actions/upload-pages-artifact@v4
         with:
-          path: .
+          path: ./dist
 
       - name: Deploy Website
         id: deployment

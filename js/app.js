@@ -7,8 +7,9 @@ import { renderChapterCard } from './components/chapter-card.js';
 import { renderFileCard } from './components/file-card.js';
 import { searchMaterials, getAllFiles } from './search.js';
 import { openFilePreview, canPreview, repositoryLink } from './file-viewer.js';
-import { ACADEMIC_YEAR, isRepositoryConfigured } from './config.js';
+import { APP_BASE, ACADEMIC_YEAR, isRepositoryConfigured } from './config.js';
 import { escapeHtml, formatNumber, highlight, icon, setTheme, showToast } from './utils.js';
+import { getProfile, saveProfile, avatarFace } from './profile.js';
 
 const main = document.querySelector('#main-content');
 let repository;
@@ -17,6 +18,49 @@ let sidebarOpen = false;
 let previousHash = location.hash;
 let traverseHistory = false;
 const scrollPositions = new Map();
+let arcadeModulePromise;
+let arcadeModule;
+let renderGeneration = 0;
+
+function localArcadeStats() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('kka_app_arcade_stats_v1')) || {};
+    return { played: Number(saved.played) || 0, best: Number(saved.best) || 0, correct: Number(saved.correct) || 0 };
+  } catch { return { played: 0, best: 0, correct: 0 }; }
+}
+function luminance(rgb) {
+  const channel = value => { const normalized = value / 255; return normalized <= 0.04045 ? normalized / 12.92 : ((normalized + 0.055) / 1.055) ** 2.4; };
+  return 0.2126 * channel(rgb[0]) + 0.7152 * channel(rgb[1]) + 0.0722 * channel(rgb[2]);
+}
+function contrastRatio(first, second) {
+  const [light, dark] = [luminance(first), luminance(second)].sort((a, b) => b - a);
+  return (light + 0.05) / (dark + 0.05);
+}
+function applyAccessibleAccent(hex) {
+  const darkMode = document.documentElement.dataset.theme === 'dark';
+  const background = darkMode ? [24, 34, 48] : [255, 255, 255];
+  const original = hex.match(/[\da-f]{2}/gi).map(value => parseInt(value, 16));
+  const target = darkMode ? [255, 255, 255] : [0, 0, 0];
+  let color = original;
+  for (let step = 0; step <= 100 && contrastRatio(color, background) < 4.5; step += 1) {
+    color = original.map((value, index) => Math.round(value + (target[index] - value) * (step / 100)));
+  }
+  const accent = `#${color.map(value => value.toString(16).padStart(2, '0')).join('')}`;
+  const ink = contrastRatio([255, 255, 255], color) >= contrastRatio([17, 24, 39], color) ? '#fff' : '#111827';
+  document.documentElement.style.setProperty('--primary', accent);
+  document.documentElement.style.setProperty('--focus', accent);
+  document.documentElement.style.setProperty('--on-primary', ink);
+}
+function getArcadeModule() {
+  arcadeModulePromise ||= import('./arcade.js').then(module => (arcadeModule = module));
+  return arcadeModulePromise;
+}
+function prefetchArcade() {
+  getArcadeModule().then(module => module.loadGames()).catch(() => {});
+}
+function arcadeSkeleton() {
+  return `<div class="arcade-skeleton" role="status" aria-label="Memuat KKA Arcade"><div class="skeleton arcade-skeleton-hero"></div><div class="skeleton arcade-skeleton-toolbar"></div><div class="arcade-skeleton-grid">${Array.from({length:5},()=>'<div class="skeleton arcade-skeleton-card"></div>').join('')}</div></div>`;
+}
 
 function allChapters() { return repository.classes.flatMap(klass => klass.semesters.flatMap(semester => semester.chapters.map(chapter => ({ klass, semester, chapter })))); }
 function selectedClass(id) { return repository.classes.find(item => item.id === id); }
@@ -34,11 +78,12 @@ function footer() {
 }
 function renderDashboard() {
   const stat = stats();
+  const profile = getProfile(), arcade = localArcadeStats();
   const latest = getAllFiles(repository.classes).slice(0, 5);
   return `<section class="hero"><div class="hero-copy"><span class="eyebrow">REPOSITORI PEMBELAJARAN · ${ACADEMIC_YEAR}</span><h1>Belajar KKA,<br><span>lebih terarah.</span></h1><p>Temukan materi Koding dan Kecerdasan Artifisial berdasarkan kelas, semester, dan BAB.</p><form class="hero-search" id="hero-search"><label class="sr-only" for="hero-query">Cari materi</label>${icon('search')}<input id="hero-query" type="search" placeholder="Cari BAB, tujuan pembelajaran, atau file…" value="${escapeHtml(searchQuery)}"><button class="button button-primary" type="submit">Cari materi</button></form></div><div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-tile tile-one">&lt;/&gt;</div><div class="hero-tile tile-two">AI</div><div class="hero-tile tile-three">01</div><div class="hero-center">KKA</div></div></section>
   <section class="section-block"><div class="section-heading"><div><span class="eyebrow">MULAI BELAJAR</span><h2>Pilih kelas</h2></div><a class="text-link" href="#/semua-materi">Lihat semua materi ${icon('arrow', 15)}</a></div><div class="class-grid">${repository.classes.map((klass, index) => `<a class="class-card class-card-${klass.id}" href="#/kelas/${klass.id}"><span class="class-index">0${index + 1}</span><span class="class-card-icon">${icon('book', 22)}</span><h3>${escapeHtml(klass.name)}</h3><p>${klass.semesters.reduce((sum, semester) => sum + semester.chapters.length, 0)} BAB pembelajaran</p><span class="class-card-arrow">Jelajahi kelas <b>→</b></span></a>`).join('')}</div></section>
   <section class="section-block"><div class="section-heading"><div><span class="eyebrow">RINGKASAN REPOSITORI</span><h2>Materi dalam angka</h2></div><span class="academic-pill">Tahun Pelajaran ${ACADEMIC_YEAR}</span></div><div class="stats-grid"><article class="stat-card"><span class="stat-icon blue">${icon('book')}</span><div><strong>${formatNumber(stat.chapters)}</strong><span>Total BAB</span></div></article><article class="stat-card"><span class="stat-icon green">${icon('file')}</span><div><strong>${formatNumber(stat.files)}</strong><span>File tersedia</span></div></article><article class="stat-card"><span class="stat-icon amber">${icon('arrow')}</span><div><strong>${stat.complete}%</strong><span>Kelengkapan materi</span></div></article></div></section>
-  <section class="section-block"><div class="section-heading"><div><span class="eyebrow">PEMBARUAN</span><h2>Materi terbaru</h2></div></div>${latest.length ? `<div class="latest-list">${latest.map(({ klass, semester, chapter, file }) => renderFileCard(file, chapter)).join('')}</div>` : `<div class="empty-state compact-empty"><div class="empty-icon">${icon('file', 20)}</div><h3>Belum ada file materi</h3><p>Daftar materi akan muncul di sini setelah file ditambahkan ke BAB terkait.</p><a class="text-link" href="#/semua-materi">Jelajahi katalog BAB ${icon('arrow', 15)}</a></div>`}</section>`;
+  <section class="section-block"><div class="section-heading"><div><span class="eyebrow">PEMBARUAN</span><h2>Materi terbaru</h2></div></div>${latest.length ? `<div class="latest-list">${latest.map(({ klass, semester, chapter, file }) => renderFileCard(file, chapter)).join('')}</div>` : `<div class="empty-state compact-empty"><div class="empty-icon">${icon('file', 20)}</div><h3>Belum ada file materi</h3><p>Daftar materi akan muncul di sini setelah file ditambahkan ke BAB terkait.</p><a class="text-link" href="#/semua-materi">Jelajahi katalog BAB ${icon('arrow', 15)}</a></div>`}</section><section class="welcome-strip"><span>${avatarFace(profile.avatar)}</span><div><strong>Halo, ${escapeHtml(profile.nickname || "Code Explorer")}!</strong><small>Siap belajar hal baru hari ini?</small></div><a href="#/arcade">${arcade.played} game · best ${arcade.best}</a></section><section class="arcade-spotlight"><div><span class="eyebrow">KKA ARCADE SPOTLIGHT</span><h2>Guess the Output</h2><p>Latih intuisi coding Python dengan tantangan singkat.</p><a class="button button-primary" href="#/arcade/guess-output">Play Now</a></div><span>🐍</span></section><section class="quick-games"><span class="eyebrow">QUICK GAME ACCESS</span><div><a href="#/arcade/guess-output">🐍 Guess the Output</a><a href="#/arcade/bug-hunter">🪲 Bug Hunter</a><a href="#/arcade/logic-lab">🧩 Logic Lab</a></div><small>${arcade.correct} jawaban benar terkumpul · skor hanya untuk belajar</small></section>`;
 }
 function assessmentType(id) { return repository.assessments.types.find(item => item.id === id); }
 function assessmentFiles(classId, typeId) { return (repository.assessments.classes[classId] || []).find(item => item.type === typeId)?.files || []; }
@@ -87,24 +132,53 @@ function renderNotFound() {
 }
 function syncHeader(route) {
   document.querySelector('#app-header').innerHTML = renderHeader(searchQuery);
+  document.querySelector('[data-profile-open]').textContent = avatarFace(getProfile().avatar);
   document.querySelector('#app-sidebar').innerHTML = renderSidebar(repository.classes, route);
   document.querySelector('#app-sidebar').classList.toggle('drawer-open', sidebarOpen);
   document.querySelector('.app-shell').classList.toggle('sidebar-collapsed', localStorage.getItem('kka-sidebar-collapsed') === 'true');
   document.querySelector('#app-footer').innerHTML = footer();
   setTheme(document.documentElement.dataset.theme || 'light');
 }
-function render() {
+async function render() {
   if (!repository) return;
+  const generation = ++renderGeneration;
+  applyAccessibleAccent(getProfile().accentColor);
   const route = getRoute();
   syncHeader(route);
-  main.innerHTML = route.page === 'dashboard' ? renderDashboard() : route.page === 'class' ? renderClass(route) : route.page === 'chapter' ? renderChapter(route) : route.page === 'all' ? renderAll() : route.page === 'assessment' ? renderAssessment(route) : route.page === 'about' ? renderAbout() : renderNotFound();
-  document.title = `${route.page === 'dashboard' ? 'Dashboard' : route.page === 'chapter' ? `BAB ${route.chapterNumber}` : route.page === 'class' ? selectedClass(route.classId)?.name || 'Kelas' : route.page === 'all' ? 'Semua Materi' : route.page === 'assessment' ? route.assessmentType.toUpperCase() : route.page === 'about' ? 'Tentang' : '404'} · KKA Learning`;
+  if (route.page === 'arcade') {
+    main.innerHTML = arcadeSkeleton();
+    try {
+      const module = await getArcadeModule();
+      await module.loadGames();
+      if (generation !== renderGeneration || getRoute().page !== 'arcade') return;
+      main.innerHTML = module.renderArcade(route.gameId);
+    } catch (error) {
+      if (generation === renderGeneration) main.innerHTML = `<div class="error-state"><h2>Arcade tidak dapat dimuat</h2><p>${escapeHtml(error.message || 'Periksa koneksi lalu coba lagi.')}</p><button class="button button-primary" data-arcade-retry>Coba lagi</button></div>`;
+    }
+  } else {
+    main.innerHTML = route.page === 'dashboard' ? renderDashboard() : route.page === 'class' ? renderClass(route) : route.page === 'chapter' ? renderChapter(route) : route.page === 'all' ? renderAll() : route.page === 'assessment' ? renderAssessment(route) : route.page === 'about' ? renderAbout() : renderNotFound();
+  }
+  document.title = `${route.page === 'dashboard' ? 'Dashboard' : route.page === 'arcade' ? 'KKA Arcade' : route.page === 'chapter' ? `BAB ${route.chapterNumber}` : route.page === 'class' ? selectedClass(route.classId)?.name || 'Kelas' : route.page === 'all' ? 'Semua Materi' : route.page === 'assessment' ? route.assessmentType.toUpperCase() : route.page === 'about' ? 'Tentang' : '404'} · KKA Learning`;
   const savedScroll = traverseHistory ? scrollPositions.get(location.hash) : null;
   traverseHistory = false;
   window.scrollTo({ top: savedScroll || 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
 }
 
 document.addEventListener('click', async event => {
+  if (event.target.closest('[data-profile-open]')) { window.mascotClicks=(window.mascotClicks||0)+1; if(window.mascotClicks===5){showToast('🤖 Beep boop! Rahasia kecil: rasa ingin tahu adalah superpower.');window.mascotClicks=0} }
+  if (event.target.closest('[data-profile-open]')) { const p=getProfile(), f=document.querySelector('#profile-form'); f.elements.nickname.value=p.nickname; f.elements.accentColor.value=p.accentColor; document.querySelector('#avatar-grid').innerHTML=['robot','cat','fox','astronaut','alien','penguin','octopus','pixel-bot'].map(id=>`<label class="avatar-option ${p.avatar===id?'selected':''}"><input type="radio" name="avatar" value="${id}" ${p.avatar===id?'checked':''}><span>${avatarFace(id)}</span><small>${id.replace('-',' ')}</small></label>`).join(''); const st=localArcadeStats(); document.querySelector('#profile-stats').textContent=`${st.played} game dimainkan · best ${st.best} · aktivitas belajar lokal`; document.querySelector('#profile-dialog').showModal(); }
+  if (event.target.closest('[data-profile-reset]') && confirm('Reset profil lokal?')) { localStorage.removeItem('kka_app_profile_v1'); document.querySelector('#profile-dialog').close(); render(); }
+  if (event.target.closest('[data-progress-reset]') && confirm('Hapus semua statistik dan riwayat game lokal?')) { localStorage.removeItem('kka_app_arcade_stats_v1'); localStorage.removeItem('kka_app_arcade_history_v1'); document.querySelector('#profile-dialog').close(); render(); }
+  if (event.target.closest('[data-arcade-retry]')) { render(); }
+  if (getRoute().page === 'arcade' && (event.target.closest('[data-game-start]') || event.target.closest('[data-game-next]') || event.target.closest('[data-game-hint]') || event.target.closest('[data-answer]'))) {
+    const module = await getArcadeModule();
+    const start = event.target.closest('[data-game-start]');
+    if (start) {
+      try { await module.loadGameQuestions(start.dataset.gameStart); }
+      catch (error) { showToast(error.message || 'Soal gagal dimuat.', 'error'); return; }
+    }
+    if (await module.handleArcadeClick(event.target)) render();
+  }
   if (event.target.closest('#app-header .global-search svg') && matchMedia('(max-width: 560px)').matches) {
     const form = document.querySelector('#app-header .global-search');
     form.classList.toggle('search-open');
@@ -117,15 +191,22 @@ document.addEventListener('click', async event => {
   }
   if (event.target.closest('[data-close-viewer]')) document.querySelector('#viewer-dialog').close();
   if (event.target.closest('[data-menu-toggle]')) { sidebarOpen = !sidebarOpen; document.querySelector('#app-sidebar').classList.toggle('drawer-open', sidebarOpen); }
-  if (event.target.closest('[data-theme-toggle]')) setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+  if (event.target.closest('[data-theme-toggle]')) { setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); applyAccessibleAccent(getProfile().accentColor); }
   if (event.target.closest('[data-sidebar-collapse]')) {
     const next = localStorage.getItem('kka-sidebar-collapsed') !== 'true';
     localStorage.setItem('kka-sidebar-collapsed', String(next)); document.querySelector('.app-shell').classList.toggle('sidebar-collapsed', next);
   }
   if (event.target.closest('#app-sidebar a')) { sidebarOpen = false; document.querySelector('#app-sidebar').classList.remove('drawer-open'); }
 });
+document.addEventListener('pointerover', event => {
+  if (event.target.closest('a[href^="#/arcade"]')) prefetchArcade();
+});
+document.addEventListener('focusin', event => {
+  if (event.target.closest('a[href^="#/arcade"]')) prefetchArcade();
+});
 document.addEventListener('submit', event => {
   const form = event.target;
+  if (form.matches('#profile-form')) { event.preventDefault(); const d=new FormData(form), profile=saveProfile({nickname:d.get('nickname'),avatar:d.get('avatar'),accentColor:d.get('accentColor')}); document.documentElement.style.setProperty('--primary',profile.accentColor); document.querySelector('#profile-dialog').close(); showToast('Profil tersimpan di perangkat ini.'); render(); return; }
   if (form.matches('#global-search, #hero-search, #catalog-search')) {
     event.preventDefault();
     const input = form.querySelector('input[type="search"]');
@@ -134,6 +215,7 @@ document.addEventListener('submit', event => {
   }
 });
 document.addEventListener('change', event => {
+  if (event.target.matches('#arcade-difficulty,#arcade-class')) { const difficulty=document.querySelector('#arcade-difficulty').value, klass=document.querySelector('#arcade-class').value; document.querySelectorAll('.arcade-card').forEach(card=>card.hidden=Boolean((difficulty&&card.dataset.difficulty!==difficulty)||(klass&&!card.dataset.classes.includes(klass)))); return; }
   if (!event.target.matches('#filter-class, #filter-semester, #filter-chapter, #filter-category, #filter-extension, #chapter-category')) return;
   if (event.target.matches('#chapter-category')) { document.querySelector('#chapter-category').dispatchEvent(new Event('input', { bubbles: true })); return; }
   const filters = { classId: document.querySelector('#filter-class').value, semesterId: document.querySelector('#filter-semester').value, chapterId: document.querySelector('#filter-chapter').value, category: document.querySelector('#filter-category').value, extension: document.querySelector('#filter-extension').value };
@@ -156,7 +238,7 @@ document.addEventListener('input', event => {
 });
 window.addEventListener('hashchange', () => { scrollPositions.set(previousHash, window.scrollY); previousHash = location.hash; searchQuery = new URLSearchParams(location.hash.split('?')[1] || '').get('q') || (getRoute().page === 'all' ? searchQuery : ''); render(); });
 window.addEventListener('popstate', () => { traverseHistory = true; });
-window.addEventListener('keydown', event => { if (event.key === 'Escape') { sidebarOpen = false; document.querySelector('#app-sidebar').classList.remove('drawer-open'); } });
+let secretKeys=[]; window.addEventListener('keydown', event => { if (event.key === 'Escape') { sidebarOpen = false; document.querySelector('#app-sidebar').classList.remove('drawer-open'); } if(event.key==='Escape'||['INPUT','TEXTAREA','SELECT'].includes(event.target?.tagName)||event.target?.isContentEditable)return; secretKeys.push(event.key);secretKeys=secretKeys.slice(-10);if(secretKeys.join(',')==='ArrowUp,ArrowUp,ArrowDown,ArrowDown,ArrowLeft,ArrowRight,ArrowLeft,ArrowRight,b,a'){showToast('✨ Secret unlocked: keep curious, keep creating!');document.body.classList.add('secret-mode');setTimeout(()=>document.body.classList.remove('secret-mode'),2200)} });
 window.addEventListener('scroll', () => {
   let button = document.querySelector('#back-to-top');
   if (window.scrollY > 500 && !button) { button = document.createElement('button'); button.id = 'back-to-top'; button.className = 'back-to-top'; button.setAttribute('aria-label', 'Kembali ke atas'); button.textContent = '↑'; button.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' })); document.body.append(button); }
@@ -167,7 +249,8 @@ try {
   const savedTheme = localStorage.getItem('kka-theme');
   document.documentElement.dataset.theme = savedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   repository = await loadRepository();
-  render();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register(new URL('sw.js', APP_BASE), { scope: APP_BASE.pathname }).catch(() => {});
+  await render();
 } catch (error) {
   main.innerHTML = `<div class="error-state"><div class="error-mark">!</div><h1>Repositori tidak dapat dimuat</h1><p>${escapeHtml(error.message || 'Terjadi kesalahan saat memuat data.')}</p><button class="button button-primary" type="button" onclick="location.reload()">Coba lagi</button></div>`;
   showToast('Gagal memuat data kurikulum.', 'error');

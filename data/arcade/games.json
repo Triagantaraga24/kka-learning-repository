@@ -1,0 +1,7 @@
+[
+ {"id":"guess-output","title":"Guess the Output","category":"Python Programming","description":"Tebak hasil potongan kode Python.","classes":["X","XI","XII"],"difficulty":"Easy","thumbnail":"🐍","instructions":"Baca kode lalu pilih output yang benar.","data":"guess-output.json"},
+ {"id":"bug-hunter","title":"Bug Hunter","category":"Debugging","description":"Temukan jenis kesalahan dan perbaikannya.","classes":["X","XI","XII"],"difficulty":"Medium","thumbnail":"🪲","instructions":"Analisis masalah pada kode dan pilih diagnosisnya.","data":"bug-hunter.json"},
+ {"id":"logic-lab","title":"Logic Lab","category":"Computational Thinking","description":"Latih pola, logika, dan urutan algoritma.","classes":["X","XI","XII"],"difficulty":"Easy","thumbnail":"🧩","instructions":"Pilih jawaban yang menyelesaikan tantangan logika.","data":"logic-lab.json"},
+ {"id":"ai-detective","title":"AI Detective","category":"Artificial Intelligence","description":"Investigasi AI, bias, privasi, dan NLP.","classes":["X","XI","XII"],"difficulty":"Medium","thumbnail":"🔎","instructions":"Nilai kasus teknologi dengan cermat.","data":"ai-detective.json"},
+ {"id":"prompt-master","title":"Prompt Master","category":"Generative AI","description":"Pilih instruksi AI yang jelas dan bertanggung jawab.","classes":["X","XI","XII"],"difficulty":"Medium","thumbnail":"✨","instructions":"Bandingkan prompt dan pilih yang paling membantu.","data":"prompt-master.json"}
+]
