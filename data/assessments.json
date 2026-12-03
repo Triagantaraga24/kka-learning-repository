@@ -26,13 +26,33 @@
         "type": "sas",
         "files": [
           {
-            "id": "x-sas-contoh-soal-asas-kka-kelas-x-ta-26-27-docx",
-            "name": "CONTOH_SOAL_ASAS_KKA_KELAS X_TA.26-27.docx",
-            "path": "materials/kelas-x/asesmen/sas/CONTOH_SOAL_ASAS_KKA_KELAS X_TA.26-27.docx",
+            "id": "x-sas-contoh-soal-asas-kka-kelas-x-paket-a-docx",
+            "name": "CONTOH_SOAL_ASAS_KKA_KELAS X_PAKET_A.docx",
+            "path": "materials/kelas-x/asesmen/sas/CONTOH_SOAL_ASAS_KKA_KELAS X_PAKET_A.docx",
             "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
             "extension": "docx",
-            "category": "Contoh Soal",
-            "description": "Contoh Soal SAS untuk Kelas X Tahun Pelajaran 2026/2027.",
+            "category": "Contoh Soal · Paket A",
+            "description": "Contoh Soal ASAS KKA Kelas X, Paket A.",
+            "previewable": false
+          },
+          {
+            "id": "x-sas-contoh-soal-asas-kka-kelas-x-paket-b-docx",
+            "name": "CONTOH_SOAL_ASAS_KKA_KELAS X_PAKET_B.docx",
+            "path": "materials/kelas-x/asesmen/sas/CONTOH_SOAL_ASAS_KKA_KELAS X_PAKET_B.docx",
+            "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "extension": "docx",
+            "category": "Contoh Soal · Paket B",
+            "description": "Contoh Soal ASAS KKA Kelas X, Paket B.",
+            "previewable": false
+          },
+          {
+            "id": "x-sas-contoh-soal-asas-kka-kelas-x-paket-c-docx",
+            "name": "CONTOH_SOAL_ASAS_KKA_KELAS X_PAKET_C.docx",
+            "path": "materials/kelas-x/asesmen/sas/CONTOH_SOAL_ASAS_KKA_KELAS X_PAKET_C.docx",
+            "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "extension": "docx",
+            "category": "Contoh Soal · Paket C",
+            "description": "Contoh Soal ASAS KKA Kelas X, Paket C.",
             "previewable": false
           },
           {
@@ -61,13 +81,33 @@
         "type": "sas",
         "files": [
           {
-            "id": "xi-sas-contoh-soal-asas-kka-kelas-xi-ta-26-27-docx",
-            "name": "CONTOH_SOAL_ASAS_KKA_KELAS XI_TA.26-27.docx",
-            "path": "materials/kelas-xi/asesmen/sas/CONTOH_SOAL_ASAS_KKA_KELAS XI_TA.26-27.docx",
+            "id": "xi-sas-contoh-soal-asas-kka-kelas-xi-paket-a-docx",
+            "name": "CONTOH_SOAL_ASAS_KKA_KELAS XI_PAKET_A.docx",
+            "path": "materials/kelas-xi/asesmen/sas/CONTOH_SOAL_ASAS_KKA_KELAS XI_PAKET_A.docx",
             "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
             "extension": "docx",
-            "category": "Contoh Soal",
-            "description": "Contoh Soal SAS untuk Kelas XI Tahun Pelajaran 2026/2027.",
+            "category": "Contoh Soal · Paket A",
+            "description": "Contoh Soal ASAS KKA Kelas XI, Paket A.",
+            "previewable": false
+          },
+          {
+            "id": "xi-sas-contoh-soal-asas-kka-kelas-xi-paket-b-docx",
+            "name": "CONTOH_SOAL_ASAS_KKA_KELAS XI_PAKET_B.docx",
+            "path": "materials/kelas-xi/asesmen/sas/CONTOH_SOAL_ASAS_KKA_KELAS XI_PAKET_B.docx",
+            "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "extension": "docx",
+            "category": "Contoh Soal · Paket B",
+            "description": "Contoh Soal ASAS KKA Kelas XI, Paket B.",
+            "previewable": false
+          },
+          {
+            "id": "xi-sas-contoh-soal-asas-kka-kelas-xi-paket-c-docx",
+            "name": "CONTOH_SOAL_ASAS_KKA_KELAS XI_PAKET_C.docx",
+            "path": "materials/kelas-xi/asesmen/sas/CONTOH_SOAL_ASAS_KKA_KELAS XI_PAKET_C.docx",
+            "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "extension": "docx",
+            "category": "Contoh Soal · Paket C",
+            "description": "Contoh Soal ASAS KKA Kelas XI, Paket C.",
             "previewable": false
           },
           {
@@ -96,13 +136,33 @@
         "type": "sas",
         "files": [
           {
-            "id": "xii-sas-contoh-soal-asas-bersama-kka-kelas-xii-ta-26-27-docx",
-            "name": "CONTOH_SOAL_ASAS_BERSAMA_KKA_KELAS XII_TA.26-27.docx",
-            "path": "materials/kelas-xii/asesmen/sas/CONTOH_SOAL_ASAS_BERSAMA_KKA_KELAS XII_TA.26-27.docx",
+            "id": "xii-sas-contoh-soal-asas-kka-kelas-xii-paket-a-docx",
+            "name": "CONTOH_SOAL_ASAS_KKA_KELAS XII_PAKET_A.docx",
+            "path": "materials/kelas-xii/asesmen/sas/CONTOH_SOAL_ASAS_KKA_KELAS XII_PAKET_A.docx",
             "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
             "extension": "docx",
-            "category": "Contoh Soal",
-            "description": "Contoh Soal SAS untuk Kelas XII Tahun Pelajaran 2026/2027.",
+            "category": "Contoh Soal · Paket A",
+            "description": "Contoh Soal ASAS KKA Kelas XII, Paket A.",
+            "previewable": false
+          },
+          {
+            "id": "xii-sas-contoh-soal-asas-kka-kelas-xii-paket-b-docx",
+            "name": "CONTOH_SOAL_ASAS_KKA_KELAS XII_PAKET_B.docx",
+            "path": "materials/kelas-xii/asesmen/sas/CONTOH_SOAL_ASAS_KKA_KELAS XII_PAKET_B.docx",
+            "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "extension": "docx",
+            "category": "Contoh Soal · Paket B",
+            "description": "Contoh Soal ASAS KKA Kelas XII, Paket B.",
+            "previewable": false
+          },
+          {
+            "id": "xii-sas-contoh-soal-asas-kka-kelas-xii-paket-c-docx",
+            "name": "CONTOH_SOAL_ASAS_KKA_KELAS XII_PAKET_C.docx",
+            "path": "materials/kelas-xii/asesmen/sas/CONTOH_SOAL_ASAS_KKA_KELAS XII_PAKET_C.docx",
+            "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "extension": "docx",
+            "category": "Contoh Soal · Paket C",
+            "description": "Contoh Soal ASAS KKA Kelas XII, Paket C.",
             "previewable": false
           },
           {
