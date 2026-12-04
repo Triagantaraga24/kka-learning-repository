@@ -9,13 +9,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-    <link rel="preload" as="style" href="css/styles.css">
-    <link rel="preload" as="style" href="css/overrides.css">
+    <link rel="preload" as="style" href="css/styles.css?v=20261204-3">
+    <link rel="preload" as="style" href="css/overrides.css?v=20261204-8">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/overrides.css">
-    <script type="module" src="js/app.js" data-app-root></script>
+    <link rel="stylesheet" href="css/styles.css?v=20261204-3">
+    <link rel="stylesheet" href="css/overrides.css?v=20261204-8">
+    <script type="module" src="js/app.js?v=20261204-10" data-app-root></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
@@ -34,6 +34,6 @@
       <div class="viewer-header"><h2 id="viewer-title">Pratinjau file</h2><button class="icon-button" type="button" data-close-viewer aria-label="Tutup pratinjau">×</button></div>
       <div id="viewer-content" class="viewer-content"></div>
     </dialog>
-    <dialog id="profile-dialog" class="profile-dialog" aria-labelledby="profile-title"><form method="dialog" class="profile-form" id="profile-form"><header><div><span class="eyebrow">MY KKA PROFILE</span><h2 id="profile-title">Profil belajarmu</h2></div><button class="icon-button" aria-label="Tutup">×</button></header><label class="profile-label">Nickname (opsional)<input name="nickname" maxlength="24" placeholder="Code Explorer"></label><label class="profile-label">Warna aksen<input name="accentColor" type="color" value="#356AE6"></label><fieldset><legend>Pilih avatar</legend><div class="avatar-grid" id="avatar-grid"></div></fieldset><div class="profile-local-stats" id="profile-stats"></div><footer><button class="button" type="button" data-profile-reset>Reset profil</button><button class="button" type="button" data-progress-reset>Reset progress</button><button class="button button-primary" type="submit">Simpan profil</button></footer></form></dialog>
+    <dialog id="profile-dialog" class="profile-dialog" aria-labelledby="profile-title"><form class="profile-form" id="profile-form" data-accent-mode="solid"><header><div><span class="eyebrow">MY KKA PROFILE</span><h2 id="profile-title">Profil belajarmu</h2></div><button class="icon-button" type="button" data-profile-close aria-label="Tutup">×</button></header><label class="profile-label">Nickname (opsional)<input name="nickname" maxlength="24" placeholder="Code Explorer"></label><fieldset class="accent-fieldset"><legend>Warna aksen</legend><label class="profile-label">Warna solid<input name="accentColor" type="color" value="#356AE6"></label></fieldset><fieldset><legend>Pilih avatar</legend><div class="avatar-grid" id="avatar-grid"></div></fieldset><div class="profile-local-stats" id="profile-stats"></div><footer><button class="button" type="button" data-profile-reset>Reset profil</button><button class="button" type="button" data-progress-reset>Reset progress</button><button class="button button-primary" type="button" data-profile-save>Terapkan profil</button></footer></form></dialog>
   </body>
 </html>

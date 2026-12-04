@@ -6,7 +6,7 @@ import { renderBreadcrumb } from './components/breadcrumb.js';
 import { renderChapterCard } from './components/chapter-card.js';
 import { renderFileCard } from './components/file-card.js';
 import { searchMaterials, getAllFiles } from './search.js';
-import { openFilePreview, canPreview, repositoryLink } from './file-viewer.js';
+import { openFilePreview, repositoryLink } from './file-viewer.js';
 import { APP_BASE, ACADEMIC_YEAR, isRepositoryConfigured } from './config.js';
 import { escapeHtml, formatNumber, highlight, icon, setTheme, showToast } from './utils.js';
 import { getProfile, saveProfile, avatarFace } from './profile.js';
@@ -56,7 +56,37 @@ function applyAccessibleAccent(hex) {
   document.documentElement.style.setProperty('--primary', accent);
   document.documentElement.style.setProperty('--focus', accent);
   document.documentElement.style.setProperty('--on-primary', ink);
+  return accent;
 }
+const profileForm = document.querySelector('#profile-form');
+function applyProfileForm() {
+  try {
+    const data = new FormData(profileForm);
+    const selectedAvatar = profileForm.querySelector('input[name="avatar"]:checked')?.value || getProfile().avatar;
+    const profile = saveProfile({
+      nickname: data.get('nickname'),
+      avatar: selectedAvatar,
+      accentColor: data.get('accentColor')
+    });
+    applyAccessibleAccent(profile.accentColor);
+    document.querySelector('#profile-dialog').close();
+    showToast('Profil tersimpan di perangkat ini.');
+    render();
+  } catch (error) {
+    console.error('Gagal menerapkan profil:', error);
+    showToast('Profil gagal diterapkan. Coba lagi.', 'error');
+  }
+}
+profileForm?.querySelector('[data-profile-save]')?.addEventListener('click', applyProfileForm);
+document.querySelector('#profile-dialog')?.addEventListener('close', () => applyAccessibleAccent(getProfile().accentColor));
+document.querySelector('#avatar-grid')?.addEventListener('click', event => {
+  const option = event.target.closest('.avatar-option');
+  if (!option) return;
+  const radio = option.querySelector('input[name="avatar"]');
+  if (!radio) return;
+  radio.checked = true;
+  option.closest('.avatar-grid').querySelectorAll('.avatar-option').forEach(item => item.classList.toggle('selected', item === option));
+});
 function getArcadeModule() {
   arcadeModulePromise ||= import('./arcade.js').then(module => (arcadeModule = module));
   return arcadeModulePromise;
@@ -89,7 +119,7 @@ function renderDashboard() {
   return `<section class="hero"><div class="hero-copy"><span class="eyebrow">REPOSITORI PEMBELAJARAN · ${ACADEMIC_YEAR}</span><h1>Belajar KKA,<br><span>lebih terarah.</span></h1><p>Temukan materi Koding dan Kecerdasan Artifisial berdasarkan kelas, semester, dan BAB.</p><form class="hero-search" id="hero-search"><label class="sr-only" for="hero-query">Cari materi</label>${icon('search')}<input id="hero-query" type="search" placeholder="Cari BAB, tujuan pembelajaran, atau file…" value="${escapeHtml(searchQuery)}"><button class="button button-primary" type="submit">Cari materi</button></form></div><div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-tile tile-one">&lt;/&gt;</div><div class="hero-tile tile-two">AI</div><div class="hero-tile tile-three">01</div><div class="hero-center">KKA</div></div></section>
   <section class="section-block"><div class="section-heading"><div><span class="eyebrow">MULAI BELAJAR</span><h2>Pilih kelas</h2></div><a class="text-link" href="#/semua-materi">Lihat semua materi ${icon('arrow', 15)}</a></div><div class="class-grid">${repository.classes.map((klass, index) => `<a class="class-card class-card-${klass.id}" href="#/kelas/${klass.id}"><span class="class-index">0${index + 1}</span><span class="class-card-icon">${icon('book', 22)}</span><h3>${escapeHtml(klass.name)}</h3><p>${klass.semesters.reduce((sum, semester) => sum + semester.chapters.length, 0)} BAB pembelajaran</p><span class="class-card-arrow">Jelajahi kelas <b>→</b></span></a>`).join('')}</div></section>
   <section class="section-block"><div class="section-heading"><div><span class="eyebrow">RINGKASAN REPOSITORI</span><h2>Materi dalam angka</h2></div><span class="academic-pill">Tahun Pelajaran ${ACADEMIC_YEAR}</span></div><div class="stats-grid"><article class="stat-card"><span class="stat-icon blue">${icon('book')}</span><div><strong>${formatNumber(stat.chapters)}</strong><span>Total BAB</span></div></article><article class="stat-card"><span class="stat-icon green">${icon('file')}</span><div><strong>${formatNumber(stat.files)}</strong><span>File tersedia</span></div></article><article class="stat-card"><span class="stat-icon amber">${icon('arrow')}</span><div><strong>${stat.complete}%</strong><span>Kelengkapan materi</span></div></article></div></section>
-  <section class="section-block"><div class="section-heading"><div><span class="eyebrow">PEMBARUAN</span><h2>Materi terbaru</h2></div></div>${latest.length ? `<div class="latest-list">${latest.map(({ klass, semester, chapter, file }) => renderFileCard(file, chapter)).join('')}</div>` : `<div class="empty-state compact-empty"><div class="empty-icon">${icon('file', 20)}</div><h3>Belum ada file materi</h3><p>Daftar materi akan muncul di sini setelah file ditambahkan ke BAB terkait.</p><a class="text-link" href="#/semua-materi">Jelajahi katalog BAB ${icon('arrow', 15)}</a></div>`}</section><section class="welcome-strip"><span>${avatarFace(profile.avatar)}</span><div><strong>Halo, ${escapeHtml(profile.nickname || "Code Explorer")}!</strong><small>Siap belajar hal baru hari ini?</small></div><a href="#/arcade">${arcade.played} game · best ${arcade.best}</a></section><section class="arcade-spotlight"><div><span class="eyebrow">KKA ARCADE SPOTLIGHT</span><h2>Guess the Output</h2><p>Latih intuisi coding Python dengan tantangan singkat.</p><a class="button button-primary" href="#/arcade/guess-output">Play Now</a></div><span>🐍</span></section><section class="quick-games"><span class="eyebrow">QUICK GAME ACCESS</span><div><a href="#/arcade/guess-output">🐍 Guess the Output</a><a href="#/arcade/bug-hunter">🪲 Bug Hunter</a><a href="#/arcade/logic-lab">🧩 Logic Lab</a></div><small>${arcade.correct} jawaban benar terkumpul · skor hanya untuk belajar</small></section>`;
+  <section class="section-block"><div class="section-heading"><div><span class="eyebrow">PEMBARUAN</span><h2>Materi terbaru</h2></div></div>${latest.length ? `<div class="latest-list">${latest.map(({ klass, semester, chapter, file }) => renderFileCard(file, chapter)).join('')}</div>` : `<div class="empty-state compact-empty"><div class="empty-icon">${icon('file', 20)}</div><h3>Belum ada file materi</h3><p>Daftar materi akan muncul di sini setelah file ditambahkan ke BAB terkait.</p><a class="text-link" href="#/semua-materi">Jelajahi katalog BAB ${icon('arrow', 15)}</a></div>`}</section><section class="welcome-strip"><span>${avatarFace(profile.avatar)}</span><div><strong>Halo, ${escapeHtml(profile.nickname || "Code Explorer")}!</strong><small>Siap belajar hal baru hari ini?</small></div><a href="#/arcade">${arcade.played} game · best ${arcade.best}</a></section><section class="arcade-spotlight"><div><span class="eyebrow">KKA ARCADE SPOTLIGHT</span><h2>Guess the Output</h2><p>Latih intuisi coding Python dengan tantangan singkat.</p><a class="button button-primary" href="#/arcade/guess-output">Play Now</a></div><span class="dashboard-game-icon">${icon('snake',24)}</span></section><section class="quick-games"><span class="eyebrow">QUICK GAME ACCESS</span><div><a href="#/arcade/guess-output">${icon('snake',18)} Guess the Output</a><a href="#/arcade/bug-hunter">${icon('bug',18)} Bug Hunter</a><a href="#/arcade/logic-lab">${icon('puzzle',18)} Logic Lab</a></div><small>${arcade.correct} jawaban benar terkumpul · skor hanya untuk belajar</small></section>`;
 }
 function assessmentType(id) { return repository.assessments.types.find(item => item.id === id); }
 function assessmentFiles(classId, typeId) { return (repository.assessments.classes[classId] || []).find(item => item.type === typeId)?.files || []; }
@@ -128,7 +158,7 @@ function renderAll() {
   return `${renderBreadcrumb([{ label: 'Beranda', href: 'dashboard' }, { label: 'Semua Materi' }])}<section class="page-heading"><div><span class="eyebrow">PENCARIAN REPOSITORI</span><h1>Semua Materi</h1><p>Cari BAB, tujuan pembelajaran, atau file dari seluruh kelas.</p></div></section><form class="catalog-search" id="catalog-search"><label class="sr-only" for="catalog-query">Cari katalog</label>${icon('search')}<input id="catalog-query" type="search" value="${escapeHtml(searchQuery)}" placeholder="Ketik kata kunci…"><button class="button button-primary" type="submit">Cari</button></form><div class="filter-row"><label><span>Kelas</span><select id="filter-class"><option value="">Semua kelas</option>${klasses.map(klass => `<option value="${klass.id}">${klass.name}</option>`).join('')}</select></label><label><span>Semester</span><select id="filter-semester"><option value="">Semua semester</option><option value="ganjil">Semester Ganjil</option><option value="genap">Semester Genap</option></select></label><label><span>BAB</span><select id="filter-chapter"><option value="">Semua BAB</option>${allChapters().map(({ klass, semester, chapter }) => `<option value="${chapter.id}">${escapeHtml(klass.name)} · ${escapeHtml(semester.name)} · BAB ${String(chapter.number).padStart(2,'0')}</option>`).join('')}</select></label><label><span>Kategori file</span><select id="filter-category"><option value="">Semua kategori</option>${[...new Set(getAllFiles(klasses).map(item => item.file.category).filter(Boolean))].map(cat => `<option>${escapeHtml(cat)}</option>`).join('')}</select></label><label><span>Ekstensi</span><select id="filter-extension"><option value="">Semua ekstensi</option>${[...new Set(getAllFiles(klasses).map(item => item.file.extension || item.file.name.split('.').pop()).filter(Boolean))].map(ext => `<option value="${escapeHtml(ext.toLowerCase())}">.${escapeHtml(ext.toUpperCase())}</option>`).join('')}</select></label></div><div id="catalog-results">${renderResults(results)}</div>`;
 }
 function renderResults(results) {
-  return `<div class="results-caption">${searchQuery ? `${results.length} hasil untuk “${escapeHtml(searchQuery)}”` : `${results.length} BAB dalam katalog`}</div>${results.length ? `<div class="results-list">${results.map(({ klass, semester, chapter, file }) => { const objective = chapter.learningObjectives.find(item => item.toLocaleLowerCase('id-ID').includes(searchQuery.toLocaleLowerCase('id-ID'))); const detail = file?.description || objective || chapter.description; return `<article class="result-card"><div class="result-context"><span>${escapeHtml(klass.name)}</span><span>${escapeHtml(semester.name)}</span><span>BAB ${String(chapter.number).padStart(2,'0')}</span></div><h2><a href="#/kelas/${klass.id}/${semester.id}/bab-${String(chapter.number).padStart(2,'0')}">${highlight(file?.name || chapter.title, searchQuery)}</a></h2><p>${highlight(detail, searchQuery)}</p>${file ? `<div class="result-file">${renderFileCard(file, chapter)}</div>` : `<span class="availability"><i></i>${chapter.files.length ? `${chapter.files.length} file tersedia` : 'Belum ada file materi'}</span>`}</article>`; }).join('')}</div>` : `<div class="empty-state"><div class="empty-icon">${icon('search', 20)}</div><h3>${searchQuery ? 'Tidak ada hasil ditemukan' : 'Materi belum tersedia'}</h3><p>${searchQuery ? 'Coba kata kunci yang berbeda atau sesuaikan filter.' : 'Belum ada file materi pada katalog ini.'}</p></div>`}`;
+  return `<div class="results-caption">${searchQuery ? `${results.length} hasil untuk “${escapeHtml(searchQuery)}”` : `${results.length} BAB dalam katalog`}</div>${results.length ? `<div class="results-list">${results.map(({ klass, semester, chapter, file }) => { const objective = chapter.learningObjectives.find(item => item.toLocaleLowerCase('id-ID').includes(searchQuery.toLocaleLowerCase('id-ID'))); const detail = file?.description || objective || chapter.description; const target = `#/kelas/${klass.id}/${semester.id}/bab-${String(chapter.number).padStart(2,'0')}`; return `<article class="result-card" data-result-href="${target}"><div class="result-context"><span>${escapeHtml(klass.name)}</span><span>${escapeHtml(semester.name)}</span><span>BAB ${String(chapter.number).padStart(2,'0')}</span></div><h2><a href="${target}">${highlight(file?.name || chapter.title, searchQuery)}</a></h2><p>${highlight(detail, searchQuery)}</p>${file ? `<div class="result-file">${renderFileCard(file, chapter)}</div>` : `<span class="availability"><i></i>${chapter.files.length ? `${chapter.files.length} file tersedia` : 'Belum ada file materi'}</span>`}</article>`; }).join('')}</div>` : `<div class="empty-state"><div class="empty-icon">${icon('search', 20)}</div><h3>${searchQuery ? 'Tidak ada hasil ditemukan' : 'Materi belum tersedia'}</h3><p>${searchQuery ? 'Coba kata kunci yang berbeda atau sesuaikan filter.' : 'Belum ada file materi pada katalog ini.'}</p></div>`}`;
 }
 function renderAbout() {
   return `${renderBreadcrumb([{ label: 'Beranda', href: 'dashboard' }, { label: 'Tentang' }])}<section class="page-heading"><div><span class="eyebrow">TENTANG REPOSITORI</span><h1>KKA Learning Repository</h1><p>Perpustakaan digital materi pembelajaran Koding dan Kecerdasan Artifisial untuk SMA.</p></div></section><article class="about-panel"><h2>Informasi kurikulum</h2><p>Katalog ini disusun mengikuti Program Semester KKA SMA Yadika 5 Jakarta Tahun Pelajaran 2026/2027 untuk kelas X, XI, dan XII.</p><h2>Pengelolaan materi</h2><p>Materi bersifat publik dan read-only. Penambahan BAB dan file dilakukan melalui perubahan data JSON dan commit pada repository. Seluruh file ditempatkan langsung dalam folder BAB. Metadata pertemuan, bila digunakan, hanya menjadi label file.</p><h2>Hak penggunaan</h2><p>Kode situs menggunakan lisensi MIT. File materi tetap menjadi hak pemiliknya kecuali lisensi lain dinyatakan secara terpisah.</p>${isRepositoryConfigured() ? `<p>${repositoryLink()}</p>` : ''}</article>`;
@@ -138,9 +168,10 @@ function renderNotFound() {
 }
 function syncHeader(route) {
   document.querySelector('#app-header').innerHTML = renderHeader(searchQuery);
-  document.querySelector('[data-profile-open]').textContent = avatarFace(getProfile().avatar);
+  document.querySelector('[data-profile-open]').innerHTML = avatarFace(getProfile().avatar, 22);
   document.querySelector('#app-sidebar').innerHTML = renderSidebar(repository.classes, route);
   document.querySelector('#app-sidebar').classList.toggle('drawer-open', sidebarOpen);
+  document.querySelector('[data-menu-toggle]')?.setAttribute('aria-expanded', String(sidebarOpen));
   document.querySelector('.app-shell').classList.toggle('sidebar-collapsed', localStorage.getItem('kka-sidebar-collapsed') === 'true');
   document.querySelector('#app-footer').innerHTML = footer();
   setTheme(document.documentElement.dataset.theme || 'light');
@@ -164,6 +195,7 @@ async function render() {
   } else {
     main.innerHTML = route.page === 'dashboard' ? renderDashboard() : route.page === 'class' ? renderClass(route) : route.page === 'chapter' ? renderChapter(route) : route.page === 'all' ? renderAll() : route.page === 'assessment' ? renderAssessment(route) : route.page === 'about' ? renderAbout() : renderNotFound();
   }
+  applyAccessibleAccent(getProfile().accentColor);
   document.title = `${route.page === 'dashboard' ? 'Dashboard' : route.page === 'arcade' ? 'KKA Arcade' : route.page === 'chapter' ? `BAB ${route.chapterNumber}` : route.page === 'class' ? selectedClass(route.classId)?.name || 'Kelas' : route.page === 'all' ? 'Semua Materi' : route.page === 'assessment' ? route.assessmentType.toUpperCase() : route.page === 'about' ? 'Tentang' : '404'} · KKA Learning`;
   const savedScroll = traverseHistory ? scrollPositions.get(location.hash) : null;
   traverseHistory = false;
@@ -171,7 +203,10 @@ async function render() {
 }
 
 document.addEventListener('click', async event => {
-  if (event.target.closest('[data-profile-open]')) { window.mascotClicks=(window.mascotClicks||0)+1; if(window.mascotClicks===5){showToast('🤖 Beep boop! Rahasia kecil: rasa ingin tahu adalah superpower.');window.mascotClicks=0} }
+  const resultCard = event.target.closest('.result-card[data-result-href]');
+  if (resultCard && !event.target.closest('a,button,input,select,textarea,[data-preview-file]')) location.hash = resultCard.dataset.resultHref;
+  if (event.target.closest('[data-profile-close]')) document.querySelector('#profile-dialog').close();
+  if (event.target.closest('[data-profile-open]')) { window.mascotClicks=(window.mascotClicks||0)+1; if(window.mascotClicks===5){showToast('Beep boop! Rahasia kecil: rasa ingin tahu adalah superpower.');window.mascotClicks=0} }
   if (event.target.closest('[data-profile-open]')) { const p=getProfile(), f=document.querySelector('#profile-form'); f.elements.nickname.value=p.nickname; f.elements.accentColor.value=p.accentColor; document.querySelector('#avatar-grid').innerHTML=['robot','cat','fox','astronaut','alien','penguin','octopus','pixel-bot'].map(id=>`<label class="avatar-option ${p.avatar===id?'selected':''}"><input type="radio" name="avatar" value="${id}" ${p.avatar===id?'checked':''}><span>${avatarFace(id)}</span><small>${id.replace('-',' ')}</small></label>`).join(''); const st=localArcadeStats(); document.querySelector('#profile-stats').textContent=`${st.played} game dimainkan · best ${st.best} · aktivitas belajar lokal`; document.querySelector('#profile-dialog').showModal(); }
   if (event.target.closest('[data-profile-reset]') && confirm('Reset profil lokal?')) { localStorage.removeItem('kka_app_profile_v1'); document.querySelector('#profile-dialog').close(); render(); }
   if (event.target.closest('[data-progress-reset]') && confirm('Hapus semua statistik dan riwayat game lokal?')) { localStorage.removeItem('kka_app_arcade_stats_v1'); localStorage.removeItem('kka_app_arcade_history_v1'); document.querySelector('#profile-dialog').close(); render(); }
@@ -196,13 +231,13 @@ document.addEventListener('click', async event => {
     if (file) await openFilePreview(file);
   }
   if (event.target.closest('[data-close-viewer]')) document.querySelector('#viewer-dialog').close();
-  if (event.target.closest('[data-menu-toggle]')) { sidebarOpen = !sidebarOpen; document.querySelector('#app-sidebar').classList.toggle('drawer-open', sidebarOpen); }
+  if (event.target.closest('[data-menu-toggle]')) { sidebarOpen = !sidebarOpen; document.querySelector('#app-sidebar').classList.toggle('drawer-open', sidebarOpen); event.target.closest('[data-menu-toggle]').setAttribute('aria-expanded', String(sidebarOpen)); event.target.closest('[data-menu-toggle]').setAttribute('aria-label', sidebarOpen ? 'Tutup navigasi' : 'Buka navigasi'); }
   if (event.target.closest('[data-theme-toggle]')) { setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); applyAccessibleAccent(getProfile().accentColor); }
   if (event.target.closest('[data-sidebar-collapse]')) {
     const next = localStorage.getItem('kka-sidebar-collapsed') !== 'true';
     localStorage.setItem('kka-sidebar-collapsed', String(next)); document.querySelector('.app-shell').classList.toggle('sidebar-collapsed', next);
   }
-  if (event.target.closest('#app-sidebar a')) { sidebarOpen = false; document.querySelector('#app-sidebar').classList.remove('drawer-open'); }
+  if (event.target.closest('#app-sidebar a')) { sidebarOpen = false; document.querySelector('#app-sidebar').classList.remove('drawer-open'); document.querySelector('[data-menu-toggle]')?.setAttribute('aria-expanded', 'false'); document.querySelector('[data-menu-toggle]')?.setAttribute('aria-label', 'Buka navigasi'); }
 });
 document.addEventListener('pointerover', event => {
   if (event.target.closest('a[href^="#/arcade"]')) prefetchArcade();
@@ -212,7 +247,6 @@ document.addEventListener('focusin', event => {
 });
 document.addEventListener('submit', event => {
   const form = event.target;
-  if (form.matches('#profile-form')) { event.preventDefault(); const d=new FormData(form), profile=saveProfile({nickname:d.get('nickname'),avatar:d.get('avatar'),accentColor:d.get('accentColor')}); document.documentElement.style.setProperty('--primary',profile.accentColor); document.querySelector('#profile-dialog').close(); showToast('Profil tersimpan di perangkat ini.'); render(); return; }
   if (form.matches('#global-search, #hero-search, #catalog-search')) {
     event.preventDefault();
     const input = form.querySelector('input[type="search"]');
@@ -244,7 +278,7 @@ document.addEventListener('input', event => {
 });
 window.addEventListener('hashchange', () => { scrollPositions.set(previousHash, window.scrollY); previousHash = location.hash; searchQuery = new URLSearchParams(location.hash.split('?')[1] || '').get('q') || (getRoute().page === 'all' ? searchQuery : ''); render(); });
 window.addEventListener('popstate', () => { traverseHistory = true; });
-let secretKeys=[]; window.addEventListener('keydown', event => { if (event.key === 'Escape') { sidebarOpen = false; document.querySelector('#app-sidebar').classList.remove('drawer-open'); } if(event.key==='Escape'||['INPUT','TEXTAREA','SELECT'].includes(event.target?.tagName)||event.target?.isContentEditable)return; secretKeys.push(event.key);secretKeys=secretKeys.slice(-10);if(secretKeys.join(',')==='ArrowUp,ArrowUp,ArrowDown,ArrowDown,ArrowLeft,ArrowRight,ArrowLeft,ArrowRight,b,a'){showToast('✨ Secret unlocked: keep curious, keep creating!');document.body.classList.add('secret-mode');setTimeout(()=>document.body.classList.remove('secret-mode'),2200)} });
+let secretKeys=[]; window.addEventListener('keydown', event => { if (event.key === 'Escape' && sidebarOpen) { sidebarOpen = false; document.querySelector('#app-sidebar').classList.remove('drawer-open'); document.querySelector('[data-menu-toggle]')?.setAttribute('aria-expanded', 'false'); document.querySelector('[data-menu-toggle]')?.setAttribute('aria-label', 'Buka navigasi'); document.querySelector('[data-menu-toggle]')?.focus(); } if(event.key==='Escape'||['INPUT','TEXTAREA','SELECT'].includes(event.target?.tagName)||event.target?.isContentEditable)return; secretKeys.push(event.key);secretKeys=secretKeys.slice(-10);if(secretKeys.join(',')==='ArrowUp,ArrowUp,ArrowDown,ArrowDown,ArrowLeft,ArrowRight,ArrowLeft,ArrowRight,b,a'){showToast('✨ Secret unlocked: keep curious, keep creating!');document.body.classList.add('secret-mode');setTimeout(()=>document.body.classList.remove('secret-mode'),2200)} });
 window.addEventListener('scroll', () => {
   let button = document.querySelector('#back-to-top');
   if (window.scrollY > 500 && !button) { button = document.createElement('button'); button.id = 'back-to-top'; button.className = 'back-to-top'; button.setAttribute('aria-label', 'Kembali ke atas'); button.textContent = '↑'; button.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' })); document.body.append(button); }

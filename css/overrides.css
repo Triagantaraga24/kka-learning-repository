@@ -1,6 +1,6 @@
 @media(max-width:560px){.global-search.search-open{position:absolute;z-index:5;left:58px;right:56px;width:auto;height:40px;padding:0 10px;border:1px solid var(--border);background:var(--surface);box-shadow:0 4px 16px #10204020}.global-search.search-open input{position:static;width:auto;height:auto;opacity:1;pointer-events:auto}.sidebar-collapse{display:none}}
 
-.profile-trigger{font-size:21px}.welcome-strip,.arcade-spotlight,.arcade-toolbar,.arcade-personal,.game-intro,.game-summary,.play-panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;margin:0 0 22px}.welcome-strip{display:flex;align-items:center;gap:14px}.welcome-strip>span{font-size:32px}.welcome-strip div{display:grid}.welcome-strip small{color:var(--secondary)}.welcome-strip a{margin-left:auto;color:var(--primary)}.arcade-spotlight,.arcade-hero{display:flex;align-items:center;justify-content:space-between;padding:26px;border-radius:18px;background:linear-gradient(120deg,var(--primary-soft),var(--surface));border:1px solid var(--border)}.arcade-spotlight h2{margin:8px 0}.arcade-spotlight>span,.arcade-mascot{font-size:64px}.arcade-hero h1{font-size:clamp(32px,4vw,48px);margin:8px 0}.arcade-hero p{max-width:600px;color:var(--secondary)}.arcade-toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:24px}.arcade-toolbar>div:last-child{display:flex;gap:12px}.arcade-toolbar label{font-size:12px;color:var(--secondary)}.arcade-toolbar select{margin-left:5px;padding:8px;border-radius:8px;border:1px solid var(--border);background:var(--input);color:var(--text)}.arcade-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}.arcade-card{padding:20px;background:var(--surface);border:1px solid var(--border);border-radius:16px;display:flex;flex-direction:column;align-items:flex-start}.arcade-card[hidden]{display:none}.game-art{font-size:36px}.arcade-card h2{font-size:20px;margin:5px 0}.arcade-card p{color:var(--secondary);flex:1}.game-meta{font-size:12px;color:var(--secondary);margin-bottom:14px}.arcade-personal{text-align:center;margin-top:20px}.game-intro,.game-summary{text-align:center;padding:40px}.game-intro h1,.game-summary h1{margin:6px}.game-intro p{color:var(--secondary)}.play-panel{max-width:820px;margin:20px auto;padding:clamp(18px,4vw,34px)}.play-top{display:flex;justify-content:space-between;gap:12px;font-weight:600}.progress-track{height:8px;background:var(--soft);border-radius:10px;margin:15px 0 28px;overflow:hidden}.progress-track span{display:block;height:100%;background:var(--primary);transition:width .2s}.play-panel h1{font-size:clamp(20px,3vw,28px);white-space:normal;overflow-wrap:anywhere}.answer-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}.answer-option{min-height:52px;border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--surface);color:var(--text);text-align:left;cursor:pointer}.answer-option:hover,.answer-option:focus-visible{border-color:var(--primary);outline:2px solid var(--primary)}.answer-option.correct{border-color:var(--success);background:color-mix(in srgb,var(--success) 12%,var(--surface))}.answer-option.wrong{border-color:var(--danger)}.hint-button{border:0;background:none;color:var(--primary);cursor:pointer;padding:8px 0}.hint-copy{padding:10px;background:var(--primary-soft);border-radius:8px}.answer-feedback{padding:8px 0}.next-button[hidden]{display:none}.profile-dialog{width:min(560px,calc(100% - 24px));max-height:90vh;overflow:auto;border:1px solid var(--border);border-radius:18px;background:var(--surface);color:var(--text);padding:22px}.profile-dialog::backdrop{background:#10182899}.profile-form>header,.profile-form>footer{display:flex;justify-content:space-between;align-items:center;gap:10px}.profile-form h2{margin:3px 0 12px}.profile-label{display:grid;gap:5px;margin:14px 0;font-weight:600}.profile-label input{padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--input);color:var(--text)}.profile-form fieldset{border:1px solid var(--border);border-radius:12px;padding:12px}.avatar-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.avatar-option{display:grid;justify-items:center;padding:8px 4px;border:1px solid var(--border);border-radius:10px;cursor:pointer;text-transform:capitalize}.avatar-option.selected{border-color:var(--primary);background:var(--primary-soft)}.avatar-option input{position:absolute;opacity:0}.avatar-option span{font-size:28px}.avatar-option small{font-size:10px}.profile-local-stats{padding:12px;color:var(--secondary)}.secret-mode{animation:secret-wiggle .5s ease-in-out 3}@keyframes secret-wiggle{25%{transform:rotate(.4deg)}75%{transform:rotate(-.4deg)}}
+.profile-trigger{font-size:21px}.welcome-strip,.arcade-spotlight,.arcade-toolbar,.arcade-personal,.game-intro,.game-summary,.play-panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;margin:0 0 22px}.welcome-strip{display:flex;align-items:center;gap:14px}.welcome-strip>span{font-size:32px}.welcome-strip div{display:grid}.welcome-strip small{color:var(--secondary)}.welcome-strip a{margin-left:auto;color:var(--primary)}.arcade-spotlight,.arcade-hero{display:flex;align-items:center;justify-content:space-between;padding:26px;border-radius:18px;background:linear-gradient(120deg,var(--primary-soft),var(--surface));border:1px solid var(--border)}.arcade-spotlight h2{margin:8px 0}.arcade-spotlight>span,.arcade-mascot{font-size:64px}.arcade-hero h1{font-size:clamp(32px,4vw,48px);margin:8px 0}.arcade-hero p{max-width:600px;color:var(--secondary)}.arcade-toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:24px}.arcade-toolbar>div:last-child{display:flex;gap:12px}.arcade-toolbar label{font-size:12px;color:var(--secondary)}.arcade-toolbar select{margin-left:5px;padding:8px;border-radius:8px;border:1px solid var(--border);background:var(--input);color:var(--text)}.arcade-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}.arcade-card{padding:20px;background:var(--surface);border:1px solid var(--border);border-radius:16px;display:flex;flex-direction:column;align-items:flex-start}.arcade-card[hidden]{display:none}.game-art{font-size:36px}.arcade-card h2{font-size:20px;margin:5px 0}.arcade-card p{color:var(--secondary);flex:1}.game-meta{font-size:12px;color:var(--secondary);margin-bottom:14px}.arcade-personal{text-align:center;margin-top:20px}.game-intro,.game-summary{text-align:center;padding:40px}.game-intro h1,.game-summary h1{margin:6px}.game-intro p{color:var(--secondary)}.play-panel{max-width:820px;margin:20px auto;padding:clamp(18px,4vw,34px)}.play-top{display:flex;justify-content:space-between;gap:12px;font-weight:600}.progress-track{height:8px;background:var(--soft);border-radius:10px;margin:15px 0 28px;overflow:hidden}.progress-track span{display:block;height:100%;background:var(--primary);transition:width .2s}.play-panel h1{font-size:clamp(20px,3vw,28px);white-space:normal;overflow-wrap:anywhere}.answer-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}.answer-option{min-height:52px;border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--surface);color:var(--text);text-align:left;cursor:pointer}.answer-option:hover,.answer-option:focus-visible{border-color:var(--primary);outline:2px solid var(--primary)}.answer-option.correct{border-color:var(--success);background:color-mix(in srgb,var(--success) 12%,var(--surface))}.answer-option.wrong{border-color:var(--danger)}.hint-button{border:0;background:none;color:var(--primary);cursor:pointer;padding:8px 0}.hint-copy{padding:10px;background:var(--primary-soft);border-radius:8px}.answer-feedback{padding:8px 0}.next-button[hidden]{display:none}.profile-dialog{width:min(560px,calc(100% - 24px));max-height:90vh;overflow:auto;border:1px solid var(--border);border-radius:18px;background:var(--surface);color:var(--text);padding:22px}.profile-dialog::backdrop{background:#10182899}.profile-form>header,.profile-form>footer{display:flex;justify-content:space-between;align-items:center;gap:10px}.profile-form h2{margin:3px 0 12px}.profile-label{display:grid;gap:5px;margin:14px 0;font-weight:600}.profile-label input{padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--input);color:var(--text)}.profile-form fieldset{border:1px solid var(--border);border-radius:12px;padding:12px}.avatar-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.avatar-option{display:grid;justify-items:center;padding:8px 4px;border:1px solid var(--border);border-radius:10px;cursor:pointer;text-transform:capitalize}.avatar-option.selected{border-color:var(--primary);background:var(--primary-soft)}.avatar-option input{position:absolute;opacity:0;pointer-events:none}.avatar-option span{font-size:28px}.avatar-option small{font-size:10px}.profile-local-stats{padding:12px;color:var(--secondary)}.secret-mode{animation:secret-wiggle .5s ease-in-out 3}@keyframes secret-wiggle{25%{transform:rotate(.4deg)}75%{transform:rotate(-.4deg)}}
 .quick-games{display:grid;gap:10px;margin:20px 0;padding:16px 20px;background:var(--surface);border:1px solid var(--border);border-radius:14px}.quick-games>div{display:flex;flex-wrap:wrap;gap:10px}.quick-games a{padding:8px 12px;border-radius:9px;background:var(--soft);color:var(--text)}.quick-games small{color:var(--secondary)}
 @media(max-width:560px){.welcome-strip{flex-wrap:wrap}.welcome-strip a{width:100%;margin-left:48px}.arcade-spotlight{padding:18px}.arcade-spotlight>span{font-size:44px}.arcade-toolbar{align-items:flex-start;flex-direction:column}.arcade-toolbar>div:last-child{width:100%;flex-wrap:wrap}.answer-options{grid-template-columns:1fr}.play-top{font-size:12px}.profile-dialog{padding:16px}.avatar-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.profile-form>footer{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
@@ -155,6 +155,89 @@ html[data-theme=dark] .question-code .syntax-builtin{color:#67d5e8}
   .class-emblem{display:none}
 }
 
+/* Cohesive motion across navigation, learning content, controls, and overlays. */
+:root{--motion-ease:cubic-bezier(.22,.75,.25,1);--motion-fast:180ms;--motion-medium:320ms}
+.topbar,.sidebar,.footer{animation:surface-enter .42s var(--motion-ease) both}
+.brand-mark{transition:transform var(--motion-fast) var(--motion-ease),box-shadow var(--motion-fast) ease}
+.brand:hover .brand-mark{transform:rotate(-6deg) scale(1.06);box-shadow:0 5px 14px color-mix(in srgb,var(--primary) 25%,transparent)}
+.nav-link,.class-link{transition:color var(--motion-fast) ease,background-color var(--motion-fast) ease,transform var(--motion-fast) var(--motion-ease)}
+.nav-link:hover,.class-link:hover{transform:translateX(3px)}
+.sidebar-collapse,.icon-button,.semester-tab,.text-link,.quick-games a{transition:color var(--motion-fast) ease,background-color var(--motion-fast) ease,border-color var(--motion-fast) ease,transform var(--motion-fast) var(--motion-ease),box-shadow var(--motion-fast) ease}
+.icon-button:hover,.sidebar-collapse:hover{transform:translateY(-2px)}
+.semester-tab:hover{color:var(--primary)}
+.section-block,.semester-section,.file-section,.objectives-panel,.chapter-summary,.welcome-strip,.arcade-toolbar,.arcade-personal,.quick-games,.about-panel,.search-panel,.catalog-search,.filter-row,.results-caption,.results-list,.file-list,.latest-list,.empty-state,.loading-state,.assessment-section,.toast{animation:surface-enter .4s var(--motion-ease) both}
+.section-block:nth-of-type(2),.semester-section:nth-of-type(2){animation-delay:.045s}
+.section-block:nth-of-type(3),.semester-section:nth-of-type(3){animation-delay:.09s}
+.file-card,.result-card,.quick-games a,.objective-list li,.avatar-option,.stat-card,.assessment-mark,.file-icon{transition:transform var(--motion-fast) var(--motion-ease),border-color var(--motion-fast) ease,background-color var(--motion-fast) ease,box-shadow var(--motion-fast) ease}
+.file-card:hover,.result-card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--primary) 32%,var(--border));box-shadow:0 8px 20px #203c680d}
+.file-card:hover .file-icon{transform:scale(1.06) rotate(-3deg)}
+.quick-games a:hover,.avatar-option:hover{transform:translateY(-2px);box-shadow:0 6px 16px #203c6810}
+.objective-list li:hover{transform:translateX(3px)}
+.assessment-card:hover .assessment-mark{transform:scale(1.06) rotate(-4deg)}
+.global-search,.hero-search,.catalog-search,.file-toolbar input,.file-toolbar select,.filter-row select,.profile-label input,.arcade-toolbar select{transition:border-color var(--motion-fast) ease,box-shadow var(--motion-fast) ease,background-color var(--motion-fast) ease}
+.global-search:focus-within,.hero-search:focus-within,.catalog-search:focus-within,.file-toolbar input:focus,.file-toolbar select:focus,.filter-row select:focus,.profile-label input:focus,.arcade-toolbar select:focus{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 13%,transparent)}
+.viewer-dialog[open]{animation:dialog-enter .24s var(--motion-ease) both}
+.viewer-dialog[open]::backdrop{animation:backdrop-enter .2s ease-out both}
+.viewer-header{animation:feedback-enter .28s ease-out both}
+.hero-search .button:hover,.button-primary:hover{box-shadow:0 5px 14px color-mix(in srgb,var(--primary) 24%,transparent)}
+.card-arrow{transition:opacity var(--motion-fast) ease,transform var(--motion-fast) var(--motion-ease)}
+.chapter-card:hover .card-arrow,.chapter-card:focus-visible .card-arrow{transform:translateX(3px)}
+@keyframes surface-enter{from{opacity:0;translate:0 7px}to{opacity:1;translate:0 0}}
+@media(hover:none){.file-card:hover,.result-card:hover,.quick-games a:hover,.avatar-option:hover,.objective-list li:hover{transform:none;box-shadow:none}}
+@media(prefers-reduced-motion:reduce){.topbar,.sidebar,.footer,.section-block,.semester-section,.file-section,.objectives-panel,.chapter-summary,.welcome-strip,.arcade-toolbar,.arcade-personal,.quick-games,.about-panel,.search-panel,.catalog-search,.filter-row,.results-caption,.results-list,.file-list,.latest-list,.empty-state,.loading-state,.assessment-section,.toast,.viewer-dialog[open],.viewer-dialog[open]::backdrop,.viewer-header{animation:none!important}.nav-link:hover,.class-link:hover,.icon-button:hover,.sidebar-collapse:hover,.file-card:hover,.result-card:hover,.quick-games a:hover,.avatar-option:hover,.objective-list li:hover{transform:none!important}}
+
+/* Keep entrance motion independent from hover transforms, and soften every control state. */
+@keyframes card-enter{from{opacity:0;translate:0 9px;scale:.99}to{opacity:1;translate:0 0;scale:1}}
+@keyframes content-enter{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+.button,.nav-link,.class-link,.icon-button,.sidebar-collapse,.semester-tab,.text-link,.answer-option,.avatar-option,.file-card,.result-card,.quick-games a,.class-card,.chapter-card,.assessment-card,.arcade-card,.stat-card,.brand-mark,.card-arrow{transition-property:transform,translate,scale,color,background-color,border-color,box-shadow,opacity;transition-duration:260ms;transition-timing-function:cubic-bezier(.2,.75,.25,1)}
+input,select,textarea,.global-search,.hero-search,.catalog-search,.file-toolbar input,.file-toolbar select,.filter-row select,.profile-label input,.arcade-toolbar select{outline:none!important;transition:border-color 220ms cubic-bezier(.2,.75,.25,1),box-shadow 220ms cubic-bezier(.2,.75,.25,1),background-color 220ms ease}
+input:focus,select:focus,textarea:focus,input:focus-visible,select:focus-visible,textarea:focus-visible,.global-search:focus-within,.hero-search:focus-within,.catalog-search:focus-within,.file-toolbar input:focus,.file-toolbar select:focus,.filter-row select:focus,.profile-label input:focus,.arcade-toolbar select:focus{outline:none!important;border-color:color-mix(in srgb,var(--primary) 58%,var(--border));box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 16%,transparent)}
+.answer-option:focus-visible{outline:none!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 22%,transparent)}
+@media(prefers-reduced-motion:reduce){.button,.nav-link,.class-link,.icon-button,.sidebar-collapse,.semester-tab,.text-link,.answer-option,.avatar-option,.file-card,.result-card,.quick-games a,.class-card,.chapter-card,.assessment-card,.arcade-card,.stat-card,.brand-mark,.card-arrow,input,select,textarea{transition-duration:.01ms!important}}
+
+/* The mobile drawer animates on its own axis without the page entrance animation competing. */
+@media(max-width:800px){
+  .sidebar,.sidebar.drawer-open{animation:none;will-change:transform,opacity}
+  .sidebar{transform:translate3d(-105%,0,0);opacity:0;visibility:hidden;pointer-events:none;box-shadow:8px 10px 25px #10204012;transition:transform 520ms cubic-bezier(.16,1,.3,1),opacity 240ms ease,box-shadow 360ms ease,visibility 0s linear 520ms}
+  .sidebar.drawer-open{transform:translate3d(0,0,0);opacity:1;visibility:visible;pointer-events:auto;box-shadow:12px 12px 32px #10204020;transition:transform 520ms cubic-bezier(.16,1,.3,1),opacity 240ms ease,box-shadow 360ms ease,visibility 0s}
+}
+@media(max-width:800px) and (prefers-reduced-motion:reduce){.sidebar,.sidebar.drawer-open{transition:none!important}}
+
+/* Avoid the previous focus halo: controls use a quiet border change only. */
+input,select,textarea,[role="combobox"]{outline:none!important;outline-color:transparent!important;outline-width:0!important;box-shadow:none!important}
+input:focus,input:focus-visible,select:focus,select:focus-visible,textarea:focus,textarea:focus-visible,[role="combobox"]:focus-visible,.global-search:focus-within,.hero-search:focus-within,.catalog-search:focus-within{outline:none!important;outline-width:0!important;box-shadow:none!important}
+input:focus,select:focus,textarea:focus,.global-search:focus-within,.hero-search:focus-within,.catalog-search:focus-within,.file-toolbar input:focus,.file-toolbar select:focus,.filter-row select:focus,.profile-label input:focus,.arcade-toolbar select:focus{border-color:color-mix(in srgb,var(--primary) 48%,var(--border))}
+
+/* Stagger the content itself so large pages do not animate every wrapper at once. */
+.section-block,.results-list,.file-list,.latest-list,.filter-row,.results-caption,.assessment-section{animation:none!important}
+.file-card,.result-card,.objective-list li,.quick-games a,.welcome-strip,.arcade-toolbar,.arcade-personal,.about-panel,.chapter-summary,.objectives-panel,.assessment-section>*{animation:surface-enter .48s cubic-bezier(.16,1,.3,1) both}
+.file-card:nth-child(2),.result-card:nth-child(2),.objective-list li:nth-child(2),.quick-games a:nth-child(2){animation-delay:45ms}
+.file-card:nth-child(3),.result-card:nth-child(3),.objective-list li:nth-child(3),.quick-games a:nth-child(3){animation-delay:90ms}
+.file-card:nth-child(4),.result-card:nth-child(4),.objective-list li:nth-child(4),.quick-games a:nth-child(4){animation-delay:135ms}
+.workspace{transition:grid-template-columns 420ms cubic-bezier(.22,.8,.22,1)}
+.sidebar-collapsed .sidebar{transition:padding 320ms cubic-bezier(.22,.8,.22,1)}
+@media(prefers-reduced-motion:reduce){.file-card,.result-card,.objective-list li,.quick-games a,.welcome-strip,.arcade-toolbar,.arcade-personal,.about-panel,.chapter-summary,.objectives-panel,.assessment-section>*{animation:none!important}.workspace,.sidebar,.sidebar-collapsed .sidebar{transition:none!important}}
+.profile-trigger svg{width:22px;height:22px}
+.avatar-option span{display:grid;place-items:center;color:var(--primary)}
+.avatar-option span svg{width:27px;height:27px}
+.arcade-mascot{display:grid;place-items:center;color:var(--primary)}
+.arcade-mascot svg{filter:drop-shadow(0 8px 12px color-mix(in srgb,var(--primary) 20%,transparent))}
+.game-art{display:grid;place-items:center;width:48px;height:48px;margin-bottom:8px;border-radius:14px;background:transparent;color:var(--primary)}
+.game-intro .game-art{width:64px;height:64px;margin:0 auto 12px}
+.quick-games a{display:inline-flex;align-items:center;gap:7px}
+.quick-games a svg,.hint-button svg{flex:none;color:var(--primary)}
+.dashboard-game-icon{display:grid;place-items:center;color:var(--primary)}
+.accent-fieldset{margin:14px 0;padding:12px;border:1px solid var(--border);border-radius:12px}
+.accent-fieldset legend{padding:0 5px;font-weight:600}
+
+.accent-color-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.accent-color-row .profile-label{min-width:0}
+.accent-color-row input[type=color]{width:100%;height:42px;padding:4px;cursor:pointer}
+.accent-fieldset select{width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--input);color:var(--text)}
+.dashboard-game-icon,.quick-games a svg,.hint-button svg{color:var(--primary)}
+.class-card:hover .class-card-icon,.file-card:hover .file-icon{filter:saturate(1.15) brightness(1.04)}
+
+
 /* Larger, responsive type scale with clearer roles for headings, body copy, and labels. */
 body{font-size:16px;line-height:1.65}
 .nav-link,.class-link{font-size:14px}
@@ -224,3 +307,24 @@ body{font-size:16px;line-height:1.65}
   .page-heading h1{font-size:27px}
   .class-card{min-height:140px}
 }
+
+.result-card[data-result-href]{cursor:pointer}
+
+/* Arcade banner scales with available space without shrinking its message area. */
+.arcade-hero{gap:clamp(18px,4vw,48px)}
+.arcade-hero>div:first-child{min-width:0;flex:1}
+.arcade-mascot{width:clamp(120px,19vw,208px);height:clamp(120px,19vw,208px);flex:none}
+.arcade-mascot svg{width:100%;height:100%}
+@media(max-width:800px){.arcade-hero{gap:18px}.arcade-mascot{width:clamp(96px,18vw,144px);height:clamp(96px,18vw,144px)}}
+@media(max-width:560px){.arcade-hero{align-items:flex-start;padding:20px 16px;gap:8px}.arcade-mascot{width:clamp(68px,21vw,96px);height:clamp(68px,21vw,96px);margin-top:16px}.arcade-hero h1{font-size:clamp(24px,7vw,34px)}.arcade-hero p{font-size:14px}}
+
+/* Keep keyboard focus obvious while avoiding browser outline halos on form fields. */
+:where(a,button,[role="button"],[tabindex]):focus-visible{outline:2px solid var(--focus)!important;outline-offset:3px}
+:where(input,select,textarea,[role="combobox"]):focus-visible{outline:none!important;box-shadow:inset 0 0 0 2px var(--focus)!important}
+.avatar-option:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,[role="combobox"]:focus-visible{box-shadow:inset 0 0 0 2px var(--focus)!important}
+.preview-loading{color:var(--secondary);font-size:14px}
+.notebook-cell{width:100%;align-self:stretch;margin:0 0 12px}
+.notebook-cell h3{margin:0 0 6px;color:var(--secondary);font-size:13px}
+.notebook-cell .text-preview{height:auto;max-height:54vh}
+.empty-state .button{margin-top:10px}

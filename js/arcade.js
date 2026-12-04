@@ -1,5 +1,5 @@
 import { assetUrl } from './config.js';
-import { escapeHtml } from './utils.js';
+import { escapeHtml, icon } from './utils.js';
 import { getProfile, avatarFace } from './profile.js';
 
 const STATS = 'kka_app_arcade_stats_v1';
@@ -9,6 +9,8 @@ const emptyStats = () => ({ played: 0, best: 0, correct: 0, bests: {} });
 let games = [];
 let questions = {};
 let state = null;
+const gameIcons = { 'guess-output': 'snake', 'bug-hunter': 'bug', 'logic-lab': 'puzzle', 'ai-detective': 'detective', 'prompt-master': 'sparkle' };
+const gameIcon = (id, size = 36) => icon(gameIcons[id] || 'gamepad', size);
 
 export function stats() {
   try {
@@ -55,20 +57,20 @@ export function renderArcade(id = null) {
     return renderPlay(game);
   }
   state = null;
-  return `<section class="arcade-hero"><div><span class="eyebrow">KKA ARCADE</span><h1>Belajar sambil bermain.</h1><p>Asah logika, coding, dan literasi AI lewat tantangan singkat. Skor hanya untuk keseruan belajar.</p><a class="button button-primary" href="#/arcade/guess-output">Mulai bermain</a></div><div class="arcade-mascot" aria-hidden="true">🎮</div></section><div class="arcade-toolbar"><div><strong>${games.length} game tersedia</strong><span> · ${saved.played} dimainkan · best ${saved.best} poin</span></div><div><label>Difficulty <select id="arcade-difficulty"><option value="">Semua</option><option>Easy</option><option>Medium</option><option>Hard</option></select></label><label>Kelas <select id="arcade-class"><option value="">Semua</option><option>X</option><option>XI</option><option>XII</option></select></label></div></div><div class="arcade-grid" id="arcade-grid">${games.map(gameCard).join('')}</div><p class="arcade-personal">${avatarFace(profile.avatar)} ${escapeHtml(profile.nickname || 'Code Explorer')} · ${saved.correct} jawaban benar</p>`;
+  return `<section class="arcade-hero"><div><span class="eyebrow">KKA ARCADE</span><h1>Belajar sambil bermain.</h1><p>Asah logika, coding, dan literasi AI lewat tantangan singkat. Skor hanya untuk keseruan belajar.</p><a class="button button-primary" href="#/arcade/guess-output">Mulai bermain</a></div><div class="arcade-mascot" aria-hidden="true">${icon('gamepad',128)}</div></section><div class="arcade-toolbar"><div><strong>${games.length} game tersedia</strong><span> · ${saved.played} dimainkan · best ${saved.best} poin</span></div><div><label>Difficulty <select id="arcade-difficulty"><option value="">Semua</option><option>Easy</option><option>Medium</option><option>Hard</option></select></label><label>Kelas <select id="arcade-class"><option value="">Semua</option><option>X</option><option>XI</option><option>XII</option></select></label></div></div><div class="arcade-grid" id="arcade-grid">${games.map(gameCard).join('')}</div><p class="arcade-personal">${avatarFace(profile.avatar)} ${escapeHtml(profile.nickname || 'Code Explorer')} · ${saved.correct} jawaban benar</p>`;
 }
 
 function gameCard(game) {
-  return `<article class="arcade-card" data-difficulty="${escapeHtml(game.difficulty)}" data-classes="${game.classes.map(escapeHtml).join(',')}"><div class="game-art" aria-hidden="true">${escapeHtml(game.thumbnail)}</div><span class="eyebrow">${escapeHtml(game.category)}</span><h2>${escapeHtml(game.title)}</h2><p>${escapeHtml(game.description)}</p><div class="game-meta">${escapeHtml(game.difficulty)} · Kelas X–XII</div><a class="button button-primary" href="#/arcade/${encodeURIComponent(game.id)}">Mainkan</a></article>`;
+  return `<article class="arcade-card" data-difficulty="${escapeHtml(game.difficulty)}" data-classes="${game.classes.map(escapeHtml).join(',')}"><div class="game-art" aria-hidden="true">${gameIcon(game.id,38)}</div><span class="eyebrow">${escapeHtml(game.category)}</span><h2>${escapeHtml(game.title)}</h2><p>${escapeHtml(game.description)}</p><div class="game-meta">${escapeHtml(game.difficulty)} · Kelas X–XII</div><a class="button button-primary" href="#/arcade/${encodeURIComponent(game.id)}">Mainkan</a></article>`;
 }
 
 function renderPlay(game) {
-  if (!state) return `<a class="text-link" href="#/arcade">← Kembali ke Arcade</a><section class="game-intro"><span class="game-art" aria-hidden="true">${escapeHtml(game.thumbnail)}</span><span class="eyebrow">${escapeHtml(game.category)}</span><h1>${escapeHtml(game.title)}</h1><p>${escapeHtml(game.instructions)}</p><button class="button button-primary" data-game-start="${escapeHtml(game.id)}">Mulai Game</button></section>`;
+  if (!state) return `<a class="text-link" href="#/arcade">← Kembali ke Arcade</a><section class="game-intro"><span class="game-art" aria-hidden="true">${gameIcon(game.id,42)}</span><span class="eyebrow">${escapeHtml(game.category)}</span><h1>${escapeHtml(game.title)}</h1><p>${escapeHtml(game.instructions)}</p><button class="button button-primary" data-game-start="${escapeHtml(game.id)}">Mulai Game</button></section>`;
   if (state.done) return `<section class="game-summary"><span class="eyebrow">SESI SELESAI</span><h1>Skor kamu: ${state.score}</h1><p>${state.correct} benar · ${state.wrong} salah · ${Math.round(state.correct / state.items.length * 100)}% akurasi · ${Math.floor((Date.now() - state.started) / 1000)} detik</p><p>Personal best: ${stats().bests[game.id] || state.score}</p><p class="secret-joke">${escapeHtml(state.joke)}</p><button class="button button-primary" data-game-start="${escapeHtml(game.id)}">Main lagi</button> <a class="button" href="#/arcade">Keluar</a></section>`;
 
   const question = state.items[state.index];
   const answered = state.answerIndex !== null;
-  return `<a class="text-link" href="#/arcade">← Keluar game</a><section class="play-panel"><div class="play-top"><span>${escapeHtml(game.title)}</span><span>Soal ${state.index + 1}/${state.items.length} · Skor ${state.score}</span></div><div class="progress-track" role="progressbar" aria-label="Progress permainan" aria-valuemin="0" aria-valuemax="${state.items.length}" aria-valuenow="${state.index}"><span style="width:${state.index / state.items.length * 100}%"></span></div><div class="question-content">${renderQuestionContent(question.question)}</div><button class="hint-button" data-game-hint ${state.hintShown ? 'aria-expanded="true"' : 'aria-expanded="false"'}>💡 Petunjuk</button><p class="hint-copy" ${state.hintShown ? '' : 'hidden'}>${escapeHtml(question.hint)}</p><div class="answer-options">${question.options.map((option, index) => {
+  return `<a class="text-link" href="#/arcade">← Keluar game</a><section class="play-panel"><div class="play-top"><span>${escapeHtml(game.title)}</span><span>Soal ${state.index + 1}/${state.items.length} · Skor ${state.score}</span></div><div class="progress-track" role="progressbar" aria-label="Progress permainan" aria-valuemin="0" aria-valuemax="${state.items.length}" aria-valuenow="${state.index}"><span style="width:${state.index / state.items.length * 100}%"></span></div><div class="question-content">${renderQuestionContent(question.question)}</div><button class="hint-button" data-game-hint aria-controls="game-hint" ${state.hintShown ? 'aria-expanded="true"' : 'aria-expanded="false"'}>${icon('lightbulb',16)} Petunjuk</button><p class="hint-copy" id="game-hint" ${state.hintShown ? '' : 'hidden'}>${escapeHtml(question.hint)}</p><div class="answer-options">${question.options.map((option, index) => {
     const isCorrect = option === question.correctAnswer;
     const selectedWrong = answered && index === state.answerIndex && !state.answerCorrect;
     return `<button class="answer-option ${answered && isCorrect ? 'correct' : ''} ${selectedWrong ? 'wrong' : ''}" data-answer="${index}" ${answered ? 'disabled' : ''}>${renderAnswerOption(option, question)}</button>`;
