@@ -12,6 +12,7 @@ const icons = {
   book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
   menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+  terminal: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>',
   moon: '<path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>',
   arrow: '<path d="M7 17 17 7M7 7h10v10"/>',
@@ -26,7 +27,7 @@ const icons = {
   penguin: '<path d="M12 3c-5 0-8 5-8 11a8 8 0 0 0 16 0c0-6-3-11-8-11Z"/><path d="M8 13a4 4 0 0 1 8 0v4H8zM10 10h.01M14 10h.01m-4 10-3 1m7-1 3 1"/>',
   octopus: '<path d="M5 12a7 7 0 1 1 14 0v2c0 2-2 2-2 0v-1m-10 1c0 2-2 2-2 0v-2m5 3v2c0 2-2 2-2 0m5-2v2c0 2 2 2 2 0"/><path d="M9 10h.01M15 10h.01"/>',
   pixel: '<path d="M5 5h4V3h6v2h4v4h2v6h-2v4h-4v2H9v-2H5v-4H3V9h2z"/><path d="M8 10h2m4 0h2m-6 5h4"/>',
-  gamepad: '<path d="M6 9h12a4 4 0 0 1 3.8 5l-1 3a2 2 0 0 1-3.2 1l-2.6-2H9l-2.6 2a2 2 0 0 1-3.2-1l-1-3A4 4 0 0 1 6 9Z"/><path d="M7 12v4m-2-2h4m7-1h.01M18 15h.01"/>',
+  gamepad: '<path d="M192 64C86 64 0 150 0 256S86 448 192 448l256 0c106 0 192-86 192-192s-86-192-192-192L192 64zM496 168a40 40 0 1 1 0 80 40 40 0 1 1 0-80zM392 304a40 40 0 1 1 80 0 40 40 0 1 1 -80 0zM168 200c0-13.3 10.7-24 24-24s24 10.7 24 24l0 32 32 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-32 0 0 32c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-32-32 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l32 0 0-32z"/>',
   snake: '<path d="M4 7a3 3 0 1 1 3 3h9a4 4 0 1 1 0 8h-2"/><path d="M4 7v7a3 3 0 1 0 3-3h7m-3 7h3m4-4h.01"/>',
   bug: '<path d="M12 8a5 5 0 0 1 5 5v3a5 5 0 0 1-10 0v-3a5 5 0 0 1 5-5Z"/><path d="M9 8 7 5m8 3 2-3M5 12H3m18 0h-2M5 17H3m18 0h-2M12 3v5m-2 4h4m-4 4h4"/>',
   puzzle: '<path d="M4 4h5a3 3 0 1 1 6 0h5v5a3 3 0 1 0 0 6v5h-5a3 3 0 1 0-6 0H4v-5a3 3 0 1 1 0-6z"/>',
@@ -36,6 +37,8 @@ const icons = {
   github: '<path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>'
 };
 export function icon(name, size = 18) {
+  if (name === 'terminal') return `<svg aria-hidden="true" data-icon="terminal" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></svg>`;
+  if (name === 'gamepad') return `<svg aria-hidden="true" data-icon="gamepad" width="${size}" height="${size}" viewBox="0 0 640 512" fill="none" stroke="currentColor" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">${icons.gamepad}</svg>`;
   return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icons[name] || icons.file}</svg>`;
 }
 

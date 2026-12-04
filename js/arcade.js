@@ -9,8 +9,10 @@ const emptyStats = () => ({ played: 0, best: 0, correct: 0, bests: {} });
 let games = [];
 let questions = {};
 let state = null;
-const gameIcons = { 'guess-output': 'snake', 'bug-hunter': 'bug', 'logic-lab': 'puzzle', 'ai-detective': 'detective', 'prompt-master': 'sparkle' };
-const gameIcon = (id, size = 36) => icon(gameIcons[id] || 'gamepad', size);
+const gameIcons = { 'guess-output': 'terminal', 'bug-hunter': 'bug', 'logic-lab': 'puzzle', 'ai-detective': 'detective', 'prompt-master': 'sparkle' };
+const isGuessOutput = game => game.id === 'guess-output' || game.thumbnail === 'terminal' || game.title?.toLocaleLowerCase('en').includes('guess the output');
+const terminalGlyph = (size = 36) => `<svg aria-hidden="true" data-icon="terminal" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></svg>`;
+const gameIcon = (game, size = 36) => isGuessOutput(game) ? terminalGlyph(size) : icon(gameIcons[game.id] || 'gamepad', size);
 
 export function stats() {
   try {
@@ -61,11 +63,12 @@ export function renderArcade(id = null) {
 }
 
 function gameCard(game) {
-  return `<article class="arcade-card" data-difficulty="${escapeHtml(game.difficulty)}" data-classes="${game.classes.map(escapeHtml).join(',')}"><div class="game-art" aria-hidden="true">${gameIcon(game.id,38)}</div><span class="eyebrow">${escapeHtml(game.category)}</span><h2>${escapeHtml(game.title)}</h2><p>${escapeHtml(game.description)}</p><div class="game-meta">${escapeHtml(game.difficulty)} · Kelas X–XII</div><a class="button button-primary" href="#/arcade/${encodeURIComponent(game.id)}">Mainkan</a></article>`;
+  const isTerminalGame = isGuessOutput(game);
+  return `<article class="arcade-card" data-game-id="${escapeHtml(game.id)}" data-difficulty="${escapeHtml(game.difficulty)}" data-classes="${game.classes.map(escapeHtml).join(',')}"><div class="game-art ${isTerminalGame ? 'terminal-game-art' : ''}" aria-hidden="true">${gameIcon(game,48)}</div><span class="eyebrow">${escapeHtml(game.category)}</span><h2>${escapeHtml(game.title)}</h2><p>${escapeHtml(game.description)}</p><div class="game-meta">${escapeHtml(game.difficulty)} · Kelas X–XII</div><a class="button button-primary" href="#/arcade/${encodeURIComponent(game.id)}">Mainkan</a></article>`;
 }
 
 function renderPlay(game) {
-  if (!state) return `<a class="text-link" href="#/arcade">← Kembali ke Arcade</a><section class="game-intro"><span class="game-art" aria-hidden="true">${gameIcon(game.id,42)}</span><span class="eyebrow">${escapeHtml(game.category)}</span><h1>${escapeHtml(game.title)}</h1><p>${escapeHtml(game.instructions)}</p><button class="button button-primary" data-game-start="${escapeHtml(game.id)}">Mulai Game</button></section>`;
+  if (!state) return `<a class="text-link" href="#/arcade">← Kembali ke Arcade</a><section class="game-intro"><span class="game-art" aria-hidden="true">${gameIcon(game,42)}</span><span class="eyebrow">${escapeHtml(game.category)}</span><h1>${escapeHtml(game.title)}</h1><p>${escapeHtml(game.instructions)}</p><button class="button button-primary" data-game-start="${escapeHtml(game.id)}">Mulai Game</button></section>`;
   if (state.done) return `<section class="game-summary"><span class="eyebrow">SESI SELESAI</span><h1>Skor kamu: ${state.score}</h1><p>${state.correct} benar · ${state.wrong} salah · ${Math.round(state.correct / state.items.length * 100)}% akurasi · ${Math.floor((Date.now() - state.started) / 1000)} detik</p><p>Personal best: ${stats().bests[game.id] || state.score}</p><p class="secret-joke">${escapeHtml(state.joke)}</p><button class="button button-primary" data-game-start="${escapeHtml(game.id)}">Main lagi</button> <a class="button" href="#/arcade">Keluar</a></section>`;
 
   const question = state.items[state.index];
