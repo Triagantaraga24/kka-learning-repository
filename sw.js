@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'kka-learning-';
-const CACHE_NAME = `${CACHE_PREFIX}static-v20`;
+const CACHE_NAME = `${CACHE_PREFIX}static-v21`;
 
 self.addEventListener('install', event => {
   event.waitUntil(self.skipWaiting());
