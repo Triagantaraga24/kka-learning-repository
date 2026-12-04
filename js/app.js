@@ -57,9 +57,14 @@ function applyAccessibleAccent(hex) {
   }
   const accent = `#${color.map(value => value.toString(16).padStart(2, '0')).join('')}`;
   const ink = contrastRatio([255, 255, 255], color) >= contrastRatio([17, 24, 39], color) ? '#fff' : '#111827';
+  const hoverColor = color.map(value => Math.round(value * 0.82));
+  const hoverAccent = `#${hoverColor.map(value => value.toString(16).padStart(2, '0')).join('')}`;
+  const hoverInk = contrastRatio([255, 255, 255], hoverColor) >= contrastRatio([17, 24, 39], hoverColor) ? '#fff' : '#111827';
   document.documentElement.style.setProperty('--primary', accent);
+  document.documentElement.style.setProperty('--primary-hover', hoverAccent);
   document.documentElement.style.setProperty('--focus', accent);
   document.documentElement.style.setProperty('--on-primary', ink);
+  document.documentElement.style.setProperty('--on-primary-hover', hoverInk);
   return accent;
 }
 const profileForm = document.querySelector('#profile-form');
